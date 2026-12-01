@@ -302,21 +302,34 @@ window.HardwareTextures = (function () {
 
     function createWoodDeskTexture() {
         const c = document.createElement('canvas');
-        c.width = 1024;
+        // Resolusi tekstur meja ditingkatkan agar serat kayu tetap tajam pada
+        // layar besar dan ketika workbench diputar di halaman login.
+        c.width = 2048;
         c.height = 1024;
         const ctx = c.getContext('2d');
 
-        ctx.fillStyle = '#b68354';
-        ctx.fillRect(0, 0, 1024, 1024);
+        const woodBase = ctx.createLinearGradient(0, 0, 0, c.height);
+        woodBase.addColorStop(0, '#c99d70');
+        woodBase.addColorStop(0.48, '#b98555');
+        woodBase.addColorStop(1, '#916540');
+        ctx.fillStyle = woodBase;
+        ctx.fillRect(0, 0, c.width, c.height);
 
         for (let y = 0; y < 1024; y += 2) {
-            const wave = Math.sin(y * 0.03) * 14;
-            ctx.strokeStyle = y % 6 === 0 ? 'rgba(92, 56, 24, 0.22)' : 'rgba(222, 184, 135, 0.15)';
-            ctx.lineWidth = 2;
+            const wave = Math.sin(y * 0.03) * 13 + Math.sin(y * 0.009) * 7;
+            ctx.strokeStyle = y % 8 === 0 ? 'rgba(77, 45, 20, 0.25)' : 'rgba(245, 212, 169, 0.17)';
+            ctx.lineWidth = y % 8 === 0 ? 2 : 1.25;
             ctx.beginPath();
             ctx.moveTo(0, y);
-            ctx.bezierCurveTo(340, y + wave, 680, y - wave, 1024, y);
+            ctx.bezierCurveTo(620, y + wave, 1320, y - wave, 2048, y + wave * .2);
             ctx.stroke();
+        }
+        // Serat kayu halus dan variasi pori supaya permukaan tidak tampak polos.
+        for (let i = 0; i < 1800; i++) {
+            const x = (i * 811) % 2048;
+            const y = (i * 397) % 1024;
+            ctx.fillStyle = i % 2 ? 'rgba(70,42,20,.10)' : 'rgba(255,235,200,.10)';
+            ctx.fillRect(x, y, 2 + (i % 5), 1);
         }
 
         const tex = new THREE.CanvasTexture(c);

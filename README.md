@@ -180,3 +180,7 @@ Sebelum deployment, buka **Project Settings → Environment Variables** dan tamb
 Gunakan kredensial lokal di atas hanya untuk uji coba lokal. Jangan gunakan password sederhana tersebut pada situs yang dapat diakses publik. Jika `admin_credentials.json` tidak tersedia di hosting, ketiga environment variable tersebut perlu dikonfigurasi. Setelah mengubah environment variable, lakukan redeploy.
 
 Login aktif selama maksimal 8 jam atau sampai admin memilih tombol **Keluar**. Halaman utama dan endpoint API aplikasi memerlukan sesi admin.
+
+## Identitas visual / logo aplikasi
+
+Logo resmi **SIMULATOR HARDWARE 3D V 1.0** berada di `static/images/simulator-hardware-logo.webp`. Logo digunakan pada halaman login dan header aplikasi. Ikon browser berada di `static/images/simulator-hardware-icon.png`. Jangan menghapus kedua aset tersebut ketika memperbarui repository atau melakukan deployment ke Vercel.

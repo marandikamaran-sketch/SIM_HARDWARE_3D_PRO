@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050811" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/images/simulator-hardware-icon.png" />
+  <link rel="apple-touch-icon" href="/static/images/simulator-hardware-icon.png" />
   <meta name="description" content="Halaman akses admin SIMULATOR HARDWARE 3D V 1.0." />
   <title>Login Admin | SIMULATOR HARDWARE 3D V 1.0</title>
   <style>
@@ -11,14 +13,14 @@
     *{box-sizing:border-box}
     html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#050811;color:var(--ink)}
     body{min-height:100vh;overflow:hidden}
-    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;background:#050811}
-    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,15,.99) 0%,rgba(3,7,15,.96) 27%,rgba(3,7,15,.79) 43%,rgba(3,7,15,.28) 67%,rgba(3,7,15,.10) 100%)}
-    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,12,.54),transparent 24%,transparent 78%,rgba(2,5,12,.38))}
+    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;background:#050811;image-rendering:auto}
+    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,15,.91) 0%,rgba(3,7,15,.84) 20%,rgba(3,7,15,.54) 39%,rgba(3,7,15,.12) 62%,rgba(3,7,15,.025) 100%)}
+    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,12,.20),transparent 17%,transparent 83%,rgba(2,5,12,.14))}
     .layout{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:minmax(320px,455px) 1fr;align-items:center;gap:clamp(22px,4vw,70px);padding:clamp(22px,4.5vw,72px)}
     .brand{position:absolute;top:25px;left:clamp(22px,4.5vw,72px);display:flex;align-items:center;gap:12px;z-index:3}
-    .brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:17px;color:white;background:linear-gradient(135deg,#14a9df,#5269de);box-shadow:0 8px 28px rgba(20,169,223,.30)}
+    .brand-mark{width:76px;height:58px;display:block;flex:none;object-fit:contain;object-position:center;border-radius:8px;filter:drop-shadow(0 7px 18px rgba(18,120,190,.24))}
     .brand-name{font-weight:950;letter-spacing:.012em;font-size:14px;color:#f2f7ff}.brand-sub{font-size:11px;color:#a5b9ce;margin-top:3px}
-    .login-card{width:100%;max-width:455px;margin-top:34px;padding:clamp(24px,3.5vw,37px);border:1px solid rgba(116,158,199,.28);border-radius:25px;background:linear-gradient(145deg,rgba(12,22,39,.96),rgba(7,14,27,.94));box-shadow:0 28px 85px rgba(0,0,0,.52),0 2px 12px rgba(24,112,175,.08),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px)}
+    .login-card{width:100%;max-width:455px;margin-top:34px;padding:clamp(24px,3.5vw,37px);border:1px solid rgba(116,158,199,.28);border-radius:25px;background:linear-gradient(145deg,rgba(10,19,33,.985),rgba(5,12,24,.98));box-shadow:0 28px 85px rgba(0,0,0,.58),0 2px 12px rgba(24,112,175,.08),inset 0 1px rgba(255,255,255,.07);backdrop-filter:none}
     .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1px solid rgba(41,173,222,.38);background:rgba(16,113,156,.16);color:#73d8f5;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
     h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:17px 0 9px;font-weight:950;letter-spacing:-.035em;color:#f4f8ff}
     .intro{font-size:13px;line-height:1.65;color:#b4c5d8;margin:0 0 23px;max-width:365px}
@@ -33,7 +35,7 @@
     .submit:hover{filter:brightness(1.10);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
     .message{min-height:20px;margin:11px 0 0;color:#ff9ca2;font-size:12px;font-weight:750;line-height:1.5}.message.ok{color:#65e4a7}.message.error{color:#ff9da4}
     .foot{margin-top:19px;padding-top:15px;border-top:1px solid rgba(141,171,200,.18);display:flex;justify-content:space-between;gap:12px;color:#8197ad;font-size:10px}
-    .visual-note{align-self:end;justify-self:end;margin:0 0 14px;text-align:right;color:#cfdeec;font-size:11px;letter-spacing:.025em;text-shadow:0 2px 8px rgba(0,0,0,.8);background:rgba(5,12,23,.72);border:1px solid rgba(139,173,205,.22);padding:11px 15px;border-radius:13px;box-shadow:0 8px 28px rgba(0,0,0,.24);backdrop-filter:blur(9px)}
+    .visual-note{align-self:end;justify-self:end;margin:0 0 14px;text-align:right;color:#cfdeec;font-size:11px;letter-spacing:.025em;text-shadow:0 2px 8px rgba(0,0,0,.8);background:rgba(5,12,23,.90);border:1px solid rgba(139,173,205,.30);padding:11px 15px;border-radius:13px;box-shadow:0 8px 28px rgba(0,0,0,.34);backdrop-filter:none}
     .visual-note strong{display:block;color:#f2f8ff;font-size:13px;margin-bottom:4px}
     #workbench-fallback{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse at 68% 45%,#17263a 0%,#080d18 60%,#03060c 100%)}
     .fallback-table{position:absolute;width:min(78vw,1080px);height:min(40vw,500px);left:58%;top:58%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg);animation:benchTurn 34s linear infinite}
@@ -47,7 +49,7 @@
     .fallback-psu{position:absolute;left:70%;top:57%;width:15%;height:18%;background:linear-gradient(135deg,#303c49,#111b28);border:4px solid #9caab8;transform:translateZ(44px)}
     .fallback-monitor{position:absolute;left:70%;top:0;width:18%;height:22%;background:linear-gradient(135deg,#111d2c,#02060b);border:5px solid #657789;border-radius:5px;transform:translateZ(72px)}
     @keyframes benchTurn{0%{transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg) rotateY(0deg)}100%{transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg) rotateY(360deg)}}
-    @media(max-width:900px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:90px 18px 28px}.login-card{margin:0 auto;max-width:440px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(3,7,15,.97),rgba(3,7,15,.72))}.brand{left:18px;top:18px}.fallback-table{left:55%;top:28%;width:112vw;height:55vw;opacity:.78}}
+    @media(max-width:900px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:90px 18px 28px}.login-card{margin:0 auto;max-width:440px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(3,7,15,.82),rgba(3,7,15,.24))}.brand{left:18px;top:18px}.fallback-table{left:55%;top:28%;width:112vw;height:55vw;opacity:.78}}
     @media(prefers-reduced-motion:reduce){.submit,.whatsapp-link{transition:none}.fallback-table{animation:none}}
   </style>
 </head>
@@ -56,7 +58,7 @@
   <div id="workbench-fallback" aria-hidden="true"><div class="fallback-table"><div class="fallback-top"></div><div class="fallback-mat"></div><div class="fallback-board"></div><div class="fallback-cpu"></div><div class="fallback-ram"></div><div class="fallback-ram r2"></div><div class="fallback-gpu"></div><div class="fallback-psu"></div><div class="fallback-monitor"></div></div></div>
   <div class="ambient" aria-hidden="true"></div>
   <header class="brand">
-    <div class="brand-mark">3D</div>
+    <img class="brand-mark" src="/static/images/simulator-hardware-logo.webp" alt="Logo SIMULATOR HARDWARE 3D V 1.0" width="1200" height="896" fetchpriority="high" />
     <div><div class="brand-name">SIMULATOR HARDWARE 3D V 1.0</div><div class="brand-sub">Laboratorium Perakitan Komputer Virtual</div></div>
   </header>
   <main class="layout">
@@ -136,26 +138,29 @@
         await loadOne('/static/js/models_3d.js');
         const T=window.THREE,M=window.HardwareModels3D,TX=window.HardwareTextures;
         if(!T||!M||!TX)throw new Error('Builder model/tekstur 3D tidak tersedia');
-        renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
+        const compactScreen=window.matchMedia('(max-width: 768px)').matches;
+        renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance',precision:'highp'});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,compactScreen?1.5:2));renderer.setSize(innerWidth,innerHeight,false);
         renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+        const maxAnisotropy=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():8;
         if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;else if('outputEncoding' in renderer)renderer.outputEncoding=T.sRGBEncoding;
-        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
+        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.30;
 
         // Latar hitam sinematik; meja dan komponen tetap bercahaya seperti ruang
         // praktikum pada simulator utama. Hanya meja yang berputar otomatis.
         const scene=new T.Scene();
         scene.background=new T.Color(0x050811);
-        scene.fog=new T.Fog(0x050811,34,78);
-        const camera=new T.PerspectiveCamera(39,innerWidth/innerHeight,.1,120);
-        camera.position.set(0.4,13.2,18.3);camera.lookAt(.5,.9,1.9);
+        // Tidak memakai fog/depth blur agar detail meja dan setiap komponen tetap tajam.
+        scene.fog=null;
+        const camera=new T.PerspectiveCamera(35.5,innerWidth/innerHeight,.1,140);
+        camera.position.set(0.25,12.0,17.4);camera.lookAt(.5,.78,1.65);
 
-        scene.add(new T.HemisphereLight(0xe6f2ff,0x111a29,1.45));
-        const key=new T.DirectionalLight(0xffe4bd,3.0);key.position.set(-7,16,11);key.castShadow=true;
+        scene.add(new T.HemisphereLight(0xeaf4ff,0x172438,1.72));
+        const key=new T.DirectionalLight(0xffe8c9,3.35);key.position.set(-7,16,11);key.castShadow=true;
         key.shadow.mapSize.width=2048;key.shadow.mapSize.height=2048;key.shadow.camera.left=-17;key.shadow.camera.right=17;key.shadow.camera.top=16;key.shadow.camera.bottom=-16;key.shadow.bias=-.0003;scene.add(key);
-        const fill=new T.DirectionalLight(0x9dccff,1.45);fill.position.set(11,9,5);scene.add(fill);
-        const rim=new T.PointLight(0x318bd7,38,36);rim.position.set(-10,6,-5);scene.add(rim);
-        const warm=new T.PointLight(0xffb36a,22,28);warm.position.set(8,5,8);scene.add(warm);
+        const fill=new T.DirectionalLight(0xb8d9ff,1.8);fill.position.set(11,9,5);scene.add(fill);
+        const rim=new T.PointLight(0x48a8f5,44,40);rim.position.set(-10,6,-5);scene.add(rim);
+        const warm=new T.PointLight(0xffc184,27,32);warm.position.set(8,5,8);scene.add(warm);
 
         // Dinding gelap dan kisi kayu di latar belakang seperti ruang kerja nyata.
         const backdrop=new T.Group();scene.add(backdrop);
@@ -175,7 +180,7 @@
         // mengubah posisi relatif komponen terhadap tray, casing, dan monitor.
         const workbench=new T.Group();scene.add(workbench);
         const woodTex=TX.createWoodDeskTexture();
-        if(woodTex){woodTex.wrapS=T.RepeatWrapping;woodTex.wrapT=T.RepeatWrapping;woodTex.repeat.set(2,1);}
+        if(woodTex){woodTex.wrapS=T.RepeatWrapping;woodTex.wrapT=T.RepeatWrapping;woodTex.repeat.set(2,1);woodTex.anisotropy=maxAnisotropy;woodTex.needsUpdate=true;}
         const woodMat=new T.MeshStandardMaterial({map:woodTex,color:0xe1c49b,roughness:.48,metalness:.04});
         const edgeMat=new T.MeshStandardMaterial({color:0x74563b,roughness:.44,metalness:.16});
         const legMat=new T.MeshStandardMaterial({color:0x303d4d,roughness:.32,metalness:.74});
@@ -228,7 +233,7 @@
         brandPlate.rotation.y=Math.PI/2;brandPlate.position.set(4.15,.84,-.1);caseGroup.add(brandPlate);
         const bottomTrim=new T.Mesh(new T.BoxGeometry(8.28,.12,6.48),blackTrimMat);bottomTrim.position.set(0,.05,0);caseGroup.add(bottomTrim);
         const psuBay=new T.Mesh(new T.BoxGeometry(2.2,.18,2.3),whiteInteriorMat);psuBay.position.set(-2.7,.25,1.85);psuBay.receiveShadow=true;caseGroup.add(psuBay);
-        const board=M.buildMotherboardAssembly();board.position.set(.75,.32,-.25);board.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});caseGroup.add(board);
+        const board=M.buildMotherboardAssembly();board.position.set(.75,.32,-.25);sharpenModelTextures(board);caseGroup.add(board);
         // Empat kaki casing menempel ke dasar meja/casing.
         [[-3.45,-2.55],[3.45,-2.55],[-3.45,2.55],[3.45,2.55]].forEach(([x,z])=>box(T,caseGroup,x,.015,z,.34,.03,.34,0x65717c,.7,.22));
 
@@ -251,7 +256,8 @@
 
         // Komponen sama seperti tray pada simulator utama, menggunakan koordinat
         // yang sudah dicocokkan dengan permukaan meja kerja utama.
-        function mount(model,x,y,z,scale=1,rotZ=0,rotY=0){model.position.set(x,y,z);model.scale.setScalar(scale);model.rotation.set(0,rotY,rotZ);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});workbench.add(model);return model;}
+        function sharpenModelTextures(model){model.traverse(o=>{if(!o.isMesh)return;o.castShadow=true;o.receiveShadow=true;const materials=Array.isArray(o.material)?o.material:[o.material];materials.forEach(mat=>{if(!mat)return;['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','bumpMap'].forEach(key=>{const tex=mat[key];if(tex&&'anisotropy' in tex){tex.anisotropy=maxAnisotropy;tex.needsUpdate=true;}});});});}
+        function mount(model,x,y,z,scale=1,rotZ=0,rotY=0){model.position.set(x,y,z);model.scale.setScalar(scale);model.rotation.set(0,rotY,rotZ);sharpenModelTextures(model);workbench.add(model);return model;}
         mount(M.buildThermalPaste3D(),-8.75,.005,4.55,.88,0,0);
         mount(M.buildCPU3D(),-6.95,.055,4.55,.90,-.06,0);
         mount(M.buildRAM3D(true),-4.65,.136,4.55,.88,Math.PI/2,0);
@@ -273,10 +279,11 @@
         // Kamera terkunci; interaksi pointer dimatikan. Meja berputar pelan sebagai
         // dekorasi login dan susunan komponennya tetap satu kesatuan.
         canvas.style.pointerEvents='none';canvas.style.touchAction='none';
-        function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+        function resize(){if(!renderer)return;const w=Math.max(1,window.innerWidth),h=Math.max(1,window.innerHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
         addEventListener('resize',resize,{passive:true});
         const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function animate(){raf=requestAnimationFrame(animate);if(!reduce)workbench.rotation.y+=0.00048;renderer.render(scene,camera);}
+        let lastFrame=0;
+        function animate(now){raf=requestAnimationFrame(animate);if(now-lastFrame<15)return;lastFrame=now;if(!reduce)workbench.rotation.y+=0.00022;renderer.render(scene,camera);}
         animate();
       }catch(err){console.warn('Latar 3D login tidak tersedia:',err);canvas.style.display='none';fallback.style.display='block';}
     }
