@@ -3,56 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f7fbff" />
+  <meta name="theme-color" content="#050811" />
   <meta name="description" content="Halaman akses admin SIMULATOR HARDWARE 3D V 1.0." />
   <title>Login Admin | SIMULATOR HARDWARE 3D V 1.0</title>
   <style>
-    :root{color-scheme:light;--ink:#172b43;--muted:#61758c;--blue:#237bc8;--cyan:#1399c9;--line:#dbe6f0;--green:#15945d}
+    :root{color-scheme:dark;--ink:#edf5ff;--muted:#a9bdd2;--blue:#2797dc;--cyan:#37c7e8;--line:rgba(133,165,196,.25);--green:#25b978}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7fbff;color:var(--ink)}
+    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#050811;color:var(--ink)}
     body{min-height:100vh;overflow:hidden}
-    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;background:#f7fbff}
-    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(248,251,255,.98) 0%,rgba(248,251,255,.94) 29%,rgba(248,251,255,.78) 47%,rgba(248,251,255,.13) 76%,rgba(248,251,255,.05) 100%)}
-    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(238,246,253,.48),transparent 30%,transparent 76%,rgba(255,255,255,.30))}
-    .layout{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:minmax(320px,470px) 1fr;align-items:center;gap:clamp(22px,4vw,70px);padding:clamp(22px,4.5vw,72px)}
+    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;background:#050811}
+    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(3,7,15,.99) 0%,rgba(3,7,15,.96) 27%,rgba(3,7,15,.79) 43%,rgba(3,7,15,.28) 67%,rgba(3,7,15,.10) 100%)}
+    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,5,12,.54),transparent 24%,transparent 78%,rgba(2,5,12,.38))}
+    .layout{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:minmax(320px,455px) 1fr;align-items:center;gap:clamp(22px,4vw,70px);padding:clamp(22px,4.5vw,72px)}
     .brand{position:absolute;top:25px;left:clamp(22px,4.5vw,72px);display:flex;align-items:center;gap:12px;z-index:3}
-    .brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:17px;color:white;background:linear-gradient(135deg,#14a9df,#5269de);box-shadow:0 8px 24px rgba(40,126,206,.22)}
-    .brand-name{font-weight:950;letter-spacing:.012em;font-size:14px;color:#183653}.brand-sub{font-size:11px;color:#627991;margin-top:3px}
-    .login-card{width:100%;max-width:455px;margin-top:34px;padding:clamp(24px,3.5vw,37px);border:1px solid rgba(196,214,231,.95);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(249,252,255,.96));box-shadow:0 24px 72px rgba(45,78,111,.17),0 3px 10px rgba(45,78,111,.06),inset 0 1px #fff;backdrop-filter:blur(14px)}
-    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1px solid #c8e6f8;background:#edf8ff;color:#176f9e;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
-    h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:17px 0 9px;font-weight:950;letter-spacing:-.035em;color:#18314c}
-    .intro{font-size:13px;line-height:1.65;color:#5c7187;margin:0 0 23px;max-width:365px}
-    .field{margin:15px 0}.field label{display:block;margin:0 0 8px;color:#304b67;font-weight:850;font-size:12px}
-    .input-wrap{position:relative}.field input{display:block;width:100%;height:49px;border:1px solid #cbd9e7;border-radius:13px;padding:0 14px;background:#fff;color:#18324d;font-size:14px;outline:none;transition:border .2s,box-shadow .2s,background .2s}
-    .field input:focus{border-color:#299bd1;box-shadow:0 0 0 3px rgba(41,155,209,.13)}.field input::placeholder{color:#91a2b3}.field input.invalid{border-color:#dc5555;background:#fffafa;box-shadow:0 0 0 3px rgba(220,85,85,.09)}
-    .toggle-pass{position:absolute;right:7px;top:7px;height:35px;padding:0 10px;border:0;border-radius:9px;background:#edf3f8;color:#47627c;font-size:11px;font-weight:850;cursor:pointer}
-    .help-line{display:flex;align-items:center;gap:9px;margin:3px 0 12px;color:#61758a;font-size:12px;font-weight:700}
-    .whatsapp-link{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;background:#e5f8ed;border:1px solid #b9e8ca;color:#159b58;box-shadow:0 3px 9px rgba(21,155,88,.10);transition:transform .18s,background .18s}
-    .whatsapp-link:hover{transform:translateY(-2px);background:#d4f4e1}.whatsapp-link svg{width:20px;height:20px;display:block}
-    .submit{width:100%;height:50px;margin-top:7px;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:950;letter-spacing:.01em;background:linear-gradient(105deg,#128dbd,#2779d0 55%,#5868cf);box-shadow:0 9px 22px rgba(34,126,194,.22);cursor:pointer;transition:transform .18s,filter .18s}
-    .submit:hover{filter:brightness(1.06);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
-    .message{min-height:20px;margin:11px 0 0;color:#b33131;font-size:12px;font-weight:750;line-height:1.5}.message.ok{color:#16834e}.message.error{color:#b52e35}
-    .foot{margin-top:19px;padding-top:15px;border-top:1px solid #e5edf4;display:flex;justify-content:space-between;gap:12px;color:#7b8fa3;font-size:10px}
-    .visual-note{align-self:end;justify-self:end;margin:0 0 14px 0;text-align:right;color:#49627b;font-size:11px;letter-spacing:.025em;text-shadow:0 1px 3px rgba(255,255,255,.85);background:rgba(255,255,255,.76);border:1px solid rgba(214,228,240,.8);padding:11px 15px;border-radius:13px;box-shadow:0 6px 24px rgba(55,91,124,.08)}
-    .visual-note strong{display:block;color:#244965;font-size:13px;margin-bottom:4px}
-    #workbench-fallback{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;perspective:900px;background:linear-gradient(135deg,#fbfdff,#edf5fb)}
-    .fallback-table{position:absolute;width:min(76vw,980px);height:min(38vw,420px);left:54%;top:55%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg);animation:benchTurn 24s linear infinite}
-    .fallback-top{position:absolute;inset:0;background:linear-gradient(145deg,#fdfefe,#dce5ed);border:10px solid #b9c8d5;border-radius:25px;box-shadow:0 35px 55px rgba(60,86,112,.22);transform:translateZ(25px)}
-    .fallback-mat{position:absolute;left:13%;top:13%;width:73%;height:74%;background:linear-gradient(135deg,#34475a,#1e2e40);border:7px solid #dce5ed;border-radius:12px;transform:translateZ(44px)}
-    .fallback-board{position:absolute;left:37%;top:29%;width:28%;height:43%;background:linear-gradient(135deg,#0b5839,#0d352e);border:5px solid #bdc9d3;border-radius:8px;transform:translateZ(62px);box-shadow:0 12px 18px #1a2d4035}
-    .fallback-cpu{position:absolute;left:47%;top:39%;width:9%;height:17%;background:linear-gradient(135deg,#dce4ec,#8b9baa);border:4px solid #1d2732;transform:translateZ(78px)}
-    .fallback-ram{position:absolute;left:32%;top:32%;width:3%;height:34%;border-radius:4px;background:linear-gradient(90deg,#08723f,#183e2f);border:2px solid #d8b04d;transform:translateZ(74px)}
-    .fallback-ram.r2{left:28%;transform:translateZ(74px)}
-    .fallback-gpu{position:absolute;left:65%;top:43%;width:18%;height:14%;background:linear-gradient(135deg,#222f3e,#647484);border:3px solid #c3d0dc;border-radius:5px;transform:translateZ(62px)}
-    .fallback-psu{position:absolute;left:77%;top:17%;width:13%;height:17%;background:linear-gradient(135deg,#303c49,#131e29);border:3px solid #a7b5c3;transform:translateZ(60px)}
-    @keyframes benchTurn{0%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg) rotateY(0deg)}100%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg) rotateY(360deg)}}
-    @media(max-width:900px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:90px 18px 28px}.login-card{margin:0 auto;max-width:440px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(248,251,255,.96),rgba(248,251,255,.80))}.brand{left:18px;top:18px}.fallback-table{left:50%;top:28%;width:95vw;height:46vw;opacity:.7}}
+    .brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:17px;color:white;background:linear-gradient(135deg,#14a9df,#5269de);box-shadow:0 8px 28px rgba(20,169,223,.30)}
+    .brand-name{font-weight:950;letter-spacing:.012em;font-size:14px;color:#f2f7ff}.brand-sub{font-size:11px;color:#a5b9ce;margin-top:3px}
+    .login-card{width:100%;max-width:455px;margin-top:34px;padding:clamp(24px,3.5vw,37px);border:1px solid rgba(116,158,199,.28);border-radius:25px;background:linear-gradient(145deg,rgba(12,22,39,.96),rgba(7,14,27,.94));box-shadow:0 28px 85px rgba(0,0,0,.52),0 2px 12px rgba(24,112,175,.08),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(18px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1px solid rgba(41,173,222,.38);background:rgba(16,113,156,.16);color:#73d8f5;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:17px 0 9px;font-weight:950;letter-spacing:-.035em;color:#f4f8ff}
+    .intro{font-size:13px;line-height:1.65;color:#b4c5d8;margin:0 0 23px;max-width:365px}
+    .field{margin:15px 0}.field label{display:block;margin:0 0 8px;color:#d8e8f7;font-weight:850;font-size:12px}
+    .input-wrap{position:relative}.field input{display:block;width:100%;height:49px;border:1px solid rgba(129,164,196,.34);border-radius:13px;padding:0 14px;background:rgba(5,13,26,.88);color:#f3f8ff;font-size:14px;outline:none;transition:border .2s,box-shadow .2s,background .2s}
+    .field input:focus{border-color:#36b6e6;box-shadow:0 0 0 3px rgba(41,155,209,.18);background:#091a2c}.field input::placeholder{color:#8399b1}.field input.invalid{border-color:#f16b74;background:#24131b;box-shadow:0 0 0 3px rgba(220,85,85,.12)}
+    .toggle-pass{position:absolute;right:7px;top:7px;height:35px;padding:0 10px;border:1px solid rgba(129,164,196,.2);border-radius:9px;background:#172b42;color:#d5e7f8;font-size:11px;font-weight:850;cursor:pointer}
+    .help-line{display:flex;align-items:center;gap:9px;margin:5px 0 12px;color:#bdcfe0;font-size:12px;font-weight:700}
+    .whatsapp-link{width:36px;height:36px;display:inline-grid;place-items:center;border-radius:50%;background:rgba(19,151,83,.18);border:1px solid rgba(77,220,141,.48);color:#58e49b;box-shadow:0 3px 13px rgba(21,155,88,.15);transition:transform .18s,background .18s}
+    .whatsapp-link:hover{transform:translateY(-2px);background:rgba(19,151,83,.30)}.whatsapp-link svg{width:20px;height:20px;display:block}
+    .submit{width:100%;height:50px;margin-top:7px;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:950;letter-spacing:.01em;background:linear-gradient(105deg,#087fae,#237cce 55%,#5b65cf);box-shadow:0 9px 24px rgba(19,126,194,.26);cursor:pointer;transition:transform .18s,filter .18s}
+    .submit:hover{filter:brightness(1.10);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .message{min-height:20px;margin:11px 0 0;color:#ff9ca2;font-size:12px;font-weight:750;line-height:1.5}.message.ok{color:#65e4a7}.message.error{color:#ff9da4}
+    .foot{margin-top:19px;padding-top:15px;border-top:1px solid rgba(141,171,200,.18);display:flex;justify-content:space-between;gap:12px;color:#8197ad;font-size:10px}
+    .visual-note{align-self:end;justify-self:end;margin:0 0 14px;text-align:right;color:#cfdeec;font-size:11px;letter-spacing:.025em;text-shadow:0 2px 8px rgba(0,0,0,.8);background:rgba(5,12,23,.72);border:1px solid rgba(139,173,205,.22);padding:11px 15px;border-radius:13px;box-shadow:0 8px 28px rgba(0,0,0,.24);backdrop-filter:blur(9px)}
+    .visual-note strong{display:block;color:#f2f8ff;font-size:13px;margin-bottom:4px}
+    #workbench-fallback{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;perspective:1000px;background:radial-gradient(ellipse at 68% 45%,#17263a 0%,#080d18 60%,#03060c 100%)}
+    .fallback-table{position:absolute;width:min(78vw,1080px);height:min(40vw,500px);left:58%;top:58%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg);animation:benchTurn 34s linear infinite}
+    .fallback-top{position:absolute;inset:0;background:linear-gradient(145deg,#bd9463,#806044 55%,#5d4532);border:9px solid #493725;border-radius:12px;box-shadow:0 45px 65px rgba(0,0,0,.55);transform:translateZ(15px)}
+    .fallback-mat{position:absolute;left:7%;top:50%;width:86%;height:42%;background:linear-gradient(135deg,#455b70,#243547);border:5px solid #8294a5;border-radius:7px;transform:translateZ(32px)}
+    .fallback-board{position:absolute;left:39%;top:13%;width:27%;height:36%;background:linear-gradient(135deg,#14764a,#082e25);border:8px solid #d5dce3;border-radius:6px;transform:translateZ(55px);box-shadow:0 12px 24px #0008}
+    .fallback-cpu{position:absolute;left:49%;top:22%;width:7%;height:13%;background:linear-gradient(135deg,#e4e9ee,#718294);border:4px solid #202c38;transform:translateZ(72px)}
+    .fallback-ram{position:absolute;left:44%;top:18%;width:2.6%;height:27%;border-radius:3px;background:linear-gradient(90deg,#08723f,#183e2f);border:2px solid #d8b04d;transform:translateZ(72px)}
+    .fallback-ram.r2{left:58%;transform:translateZ(72px)}
+    .fallback-gpu{position:absolute;left:34%;top:57%;width:25%;height:12%;background:linear-gradient(135deg,#1a2635,#66798a);border:4px solid #9eabb9;border-radius:5px;transform:translateZ(42px)}
+    .fallback-psu{position:absolute;left:70%;top:57%;width:15%;height:18%;background:linear-gradient(135deg,#303c49,#111b28);border:4px solid #9caab8;transform:translateZ(44px)}
+    .fallback-monitor{position:absolute;left:70%;top:0;width:18%;height:22%;background:linear-gradient(135deg,#111d2c,#02060b);border:5px solid #657789;border-radius:5px;transform:translateZ(72px)}
+    @keyframes benchTurn{0%{transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg) rotateY(0deg)}100%{transform:translate(-50%,-50%) rotateX(59deg) rotateZ(-13deg) rotateY(360deg)}}
+    @media(max-width:900px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:90px 18px 28px}.login-card{margin:0 auto;max-width:440px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(3,7,15,.97),rgba(3,7,15,.72))}.brand{left:18px;top:18px}.fallback-table{left:55%;top:28%;width:112vw;height:55vw;opacity:.78}}
     @media(prefers-reduced-motion:reduce){.submit,.whatsapp-link{transition:none}.fallback-table{animation:none}}
   </style>
 </head>
 <body>
   <canvas id="workbench-scene" aria-hidden="true"></canvas>
-  <div id="workbench-fallback" aria-hidden="true"><div class="fallback-table"><div class="fallback-top"></div><div class="fallback-mat"></div><div class="fallback-board"></div><div class="fallback-cpu"></div><div class="fallback-ram"></div><div class="fallback-ram r2"></div><div class="fallback-gpu"></div><div class="fallback-psu"></div></div></div>
+  <div id="workbench-fallback" aria-hidden="true"><div class="fallback-table"><div class="fallback-top"></div><div class="fallback-mat"></div><div class="fallback-board"></div><div class="fallback-cpu"></div><div class="fallback-ram"></div><div class="fallback-ram r2"></div><div class="fallback-gpu"></div><div class="fallback-psu"></div><div class="fallback-monitor"></div></div></div>
   <div class="ambient" aria-hidden="true"></div>
   <header class="brand">
     <div class="brand-mark">3D</div>
@@ -86,7 +87,7 @@
       </form>
       <div class="foot"><span>© 2026 SMPIT Sahabat Alam</span><span>ADMIN • SECURE SESSION</span></div>
     </section>
-    <div class="visual-note"><strong>VIRTUAL PC WORKBENCH</strong>Meja kerja 3D dengan komponen perakitan komputer · berputar otomatis</div>
+    <div class="visual-note"><strong>VIRTUAL PC WORKBENCH</strong>Meja kayu, alas antistatis, motherboard, komponen, casing dan monitor · berputar otomatis</div>
   </main>
 
   <script>
@@ -133,95 +134,149 @@
         await loadFirst(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js']);
         await loadOne('/static/js/textures_pbr.js');
         await loadOne('/static/js/models_3d.js');
-        const T=window.THREE,M=window.HardwareModels3D;
-        if(!T||!M)throw new Error('Builder model 3D tidak tersedia');
+        const T=window.THREE,M=window.HardwareModels3D,TX=window.HardwareTextures;
+        if(!T||!M||!TX)throw new Error('Builder model/tekstur 3D tidak tersedia');
         renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
         renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
         renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
         if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;else if('outputEncoding' in renderer)renderer.outputEncoding=T.sRGBEncoding;
-        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
-        const scene=new T.Scene();scene.background=new T.Color(0xf7fbff);scene.fog=new T.Fog(0xf7fbff,28,62);
-        const camera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(12.5,9.2,16.8);camera.lookAt(.3,-.55,0);
-        scene.add(new T.HemisphereLight(0xffffff,0xc5d1dc,2.15));
-        const key=new T.DirectionalLight(0xffffff,3.1);key.position.set(-5,12,9);key.castShadow=true;key.shadow.mapSize.width=2048;key.shadow.mapSize.height=2048;key.shadow.camera.left=-16;key.shadow.camera.right=16;key.shadow.camera.top=14;key.shadow.camera.bottom=-14;key.shadow.bias=-.00025;scene.add(key);
-        const fill=new T.DirectionalLight(0xddeeff,1.5);fill.position.set(10,7,-7);scene.add(fill);
-        const rim=new T.PointLight(0xffffff,18,30);rim.position.set(-8,5,-5);scene.add(rim);
+        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.22;
 
-        // Meja kerja berputar sebagai satu kesatuan: permukaan, kaki, alas, casing,
-        // monitor, motherboard, dan seluruh komponen tetap berada di atas meja.
-        const workbench=new T.Group();scene.add(workbench);
-        const deskTop=box(T,workbench,0,-.95,0,18,.22,9.6,0xf0f3f6,.64,.08);
-        const deskEdge=box(T,workbench,0,-1.065,0,18.04,.055,9.64,0xc8d2dc,.36,.56);
-        // Kaki meja dan rangka penyangga; seluruh kaki berhenti tepat di atas lantai.
-        [-8.15,8.15].forEach(x=>[-4.15,4.15].forEach(z=>{
-          box(T,workbench,x,-2.00,z,.24,1.88,.24,0xb8c3cd,.30,.76);
-          box(T,workbench,x,-2.925,z,.34,.06,.34,0x8796a4,.38,.72);
-        }));
-        box(T,workbench,0,-1.20,-4.05,16.1,.20,.18,0xaab6c1,.34,.7);
-        box(T,workbench,0,-1.20,4.05,16.1,.20,.18,0xaab6c1,.34,.7);
-        box(T,workbench,-8.05,-1.20,0,.18,.20,8.1,0xaab6c1,.34,.7);
-        box(T,workbench,8.05,-1.20,0,.18,.20,8.1,0xaab6c1,.34,.7);
-        // Alas antistatis di atas meja. Tidak ada dinding atau panel vertikal di belakang objek.
-        box(T,workbench,0,-.815,0,15.8,.05,7.75,0x26384a,.91,.12);
-        box(T,workbench,0,-.787,-3.88,15.35,.012,.035,0x9eafbd,.4,.55);
-        box(T,workbench,0,-.787,3.88,15.35,.012,.035,0x9eafbd,.4,.55);
+        // Latar hitam sinematik; meja dan komponen tetap bercahaya seperti ruang
+        // praktikum pada simulator utama. Hanya meja yang berputar otomatis.
+        const scene=new T.Scene();
+        scene.background=new T.Color(0x050811);
+        scene.fog=new T.Fog(0x050811,34,78);
+        const camera=new T.PerspectiveCamera(39,innerWidth/innerHeight,.1,120);
+        camera.position.set(0.4,13.2,18.3);camera.lookAt(.5,.9,1.9);
 
-        const stage=new T.Group();stage.position.set(0,-.785,0);workbench.add(stage);
-        // Motherboard di pusat area kerja: sisi bawah PCB berada sedikit di atas alas.
-        mountModel(T,stage,M.buildMotherboardAssembly(),-.25,.072,-.12,.74,-.08);
-        // Komponen lepas tersusun di sisi kiri dan kanan dengan jarak antarbenda.
-        mountModel(T,stage,M.buildCPU3D(),-4.62,.032,1.55,.90,-.06);
-        mountModel(T,stage,M.buildThermalPaste3D(),-4.55,-.026,2.55,.88,0);
-        mountModel(T,stage,M.buildRAM3D(true),-4.55,.030,.48,.88,Math.PI/2);
-        mountModel(T,stage,M.buildRAM3D(true),-4.55,.030,-.34,.88,Math.PI/2);
-        mountModel(T,stage,M.buildSSD3D(),-4.55,.030,-1.55,.88,Math.PI/2);
-        mountModel(T,stage,M.buildCPUCooler3D([]),3.78,-.132,2.05,.74,0);
-        mountModel(T,stage,M.buildVGA3D([]),4.02,-.035,-.05,.67,0);
-        mountModel(T,stage,M.buildPSU3D(),4.18,.025,-2.55,.66,0);
-        // Kabel utama dibentangkan melingkar rapi pada bagian depan alas, tidak melintasi komponen.
-        mountModel(T,stage,M.buildCable3D(),-.05,.16,3.35,.40,0);
+        scene.add(new T.HemisphereLight(0xe6f2ff,0x111a29,1.45));
+        const key=new T.DirectionalLight(0xffe4bd,3.0);key.position.set(-7,16,11);key.castShadow=true;
+        key.shadow.mapSize.width=2048;key.shadow.mapSize.height=2048;key.shadow.camera.left=-17;key.shadow.camera.right=17;key.shadow.camera.top=16;key.shadow.camera.bottom=-16;key.shadow.bias=-.0003;scene.add(key);
+        const fill=new T.DirectionalLight(0x9dccff,1.45);fill.position.set(11,9,5);scene.add(fill);
+        const rim=new T.PointLight(0x318bd7,38,36);rim.position.set(-10,6,-5);scene.add(rim);
+        const warm=new T.PointLight(0xffb36a,22,28);warm.position.set(8,5,8);scene.add(warm);
 
-        // Casing putih dengan panel kaca berada di area kanan belakang meja, bukan menembus meja.
-        const caseGroup=new T.Group();stage.add(caseGroup);caseGroup.position.set(7.25,.012,-.08);caseGroup.rotation.y=-.16;
-        const caseWhite=new T.MeshStandardMaterial({color:0xf4f6f8,metalness:.28,roughness:.32});
-        const caseFrame=new T.MeshStandardMaterial({color:0xd1d9e1,metalness:.54,roughness:.28});
-        const glass=new T.MeshStandardMaterial({color:0x9db5c8,metalness:.22,roughness:.12,transparent:true,opacity:.30});
-        box(T,caseGroup,0,1.12,0,1.82,2.24,1.30,0xf0f3f6,.28,.42);
-        box(T,caseGroup,-.01,1.17,.665,1.60,1.94,.035,0x243446,.22,.55);
-        box(T,caseGroup,-.01,1.17,.692,1.48,1.82,.012,0x9eb4c7,.16,.2);
-        // Tiga kipas depan dengan cincin dan hub agar casing terbaca sebagai casing PC nyata.
-        for(let i=0;i<3;i++){
-          const x=-.48+i*.48;
-          const ring=new T.Mesh(new T.TorusGeometry(.205,.024,10,40),new T.MeshStandardMaterial({color:0x5bbde0,metalness:.5,roughness:.23,emissive:0x123b50,emissiveIntensity:.16}));ring.position.set(x,1.18,.716);caseGroup.add(ring);
-          const hub=new T.Mesh(new T.CylinderGeometry(.052,.052,.045,24),caseFrame);hub.rotation.x=Math.PI/2;hub.position.set(x,1.18,.718);caseGroup.add(hub);
-          for(let b=0;b<7;b++){
-            const blade=new T.Mesh(new T.BoxGeometry(.035,.135,.012),new T.MeshStandardMaterial({color:0x607587,metalness:.3,roughness:.35}));blade.position.set(x,1.18,.719);blade.rotation.z=b*Math.PI*2/7;caseGroup.add(blade);
-          }
+        // Dinding gelap dan kisi kayu di latar belakang seperti ruang kerja nyata.
+        const backdrop=new T.Group();scene.add(backdrop);
+        const wall=new T.Mesh(new T.PlaneGeometry(34,16),new T.MeshStandardMaterial({color:0x0b1220,roughness:.92,metalness:.05}));
+        wall.position.set(0,5.0,-8.2);wall.receiveShadow=true;backdrop.add(wall);
+        const slatMat=new T.MeshStandardMaterial({color:0x62452f,roughness:.58,metalness:.08});
+        const slatDark=new T.MeshStandardMaterial({color:0x172130,roughness:.76,metalness:.12});
+        for(let i=0;i<23;i++){
+          const x=-8.4+i*.76;
+          const slat=new T.Mesh(new T.BoxGeometry(.12,7.8,.16),i%4===0?slatDark:slatMat);
+          slat.position.set(x,4.8,-7.95);slat.castShadow=true;backdrop.add(slat);
         }
-        // Panel atas dan empat kaki karet kecil; kaki tepat menyentuh mat.
-        box(T,caseGroup,0,2.245,0,1.55,.025,1.05,caseWhite,.3,.3);
-        [[-.68,-.48],[.68,-.48],[-.68,.48],[.68,.48]].forEach(([x,z])=>box(T,caseGroup,x,.015,z,.16,.03,.16,0x7c8791,.8,.08));
+        const wallGlow=new T.Mesh(new T.PlaneGeometry(24,5.2),new T.MeshBasicMaterial({color:0x0b1b30,transparent:true,opacity:.42}));
+        wallGlow.position.set(0,2.0,-8.0);backdrop.add(wallGlow);
 
-        // Monitor di sisi kiri belakang: dudukan menyentuh permukaan meja dan tidak menembus.
-        const monitor=new T.Group();stage.add(monitor);monitor.position.set(-7.02,.092,-2.78);monitor.rotation.y=.10;
-        box(T,monitor,0,1.05,0,2.15,1.34,.13,0x263746,.23,.68);
-        box(T,monitor,0,1.05,.075,2.02,1.20,.025,0xc7e8f8,.20,.18);
-        box(T,monitor,0,.28,-.015,.14,.60,.14,0x9caab7,.3,.72);
-        box(T,monitor,0,-.035,.035,.86,.09,.52,0xc3ccd4,.31,.58);
-        // Layar monitor menampilkan ilustrasi BIOS sederhana.
-        const screenText=document.createElement('canvas');screenText.width=512;screenText.height=300;
-        const ctx=screenText.getContext('2d');ctx.fillStyle='#102d49';ctx.fillRect(0,0,512,300);ctx.fillStyle='#d7f0ff';ctx.font='bold 30px monospace';ctx.fillText('PC LAB • READY',34,72);ctx.font='20px monospace';ctx.fillStyle='#82d8ff';ctx.fillText('CPU  •  MEMORY  •  STORAGE',34,122);ctx.fillStyle='#a9f0c5';ctx.fillText('SYSTEM WORKBENCH',34,174);
-        const screenTex=new T.CanvasTexture(screenText);if(T.SRGBColorSpace)screenTex.colorSpace=T.SRGBColorSpace;
-        const screen=new T.Mesh(new T.PlaneGeometry(1.91,1.12),new T.MeshBasicMaterial({map:screenTex}));screen.position.set(0,1.05,.091);monitor.add(screen);
+        // Satu grup meja membuat seluruh benda ikut berputar bersama, tanpa
+        // mengubah posisi relatif komponen terhadap tray, casing, dan monitor.
+        const workbench=new T.Group();scene.add(workbench);
+        const woodTex=TX.createWoodDeskTexture();
+        if(woodTex){woodTex.wrapS=T.RepeatWrapping;woodTex.wrapT=T.RepeatWrapping;woodTex.repeat.set(2,1);}
+        const woodMat=new T.MeshStandardMaterial({map:woodTex,color:0xe1c49b,roughness:.48,metalness:.04});
+        const edgeMat=new T.MeshStandardMaterial({color:0x74563b,roughness:.44,metalness:.16});
+        const legMat=new T.MeshStandardMaterial({color:0x303d4d,roughness:.32,metalness:.74});
+        const deskTop=new T.Mesh(new T.BoxGeometry(24,.52,13.5),woodMat);
+        deskTop.position.set(0,-.26,0);deskTop.castShadow=true;deskTop.receiveShadow=true;workbench.add(deskTop);
+        const deskFront=box(T,workbench,0,-.47,6.70,24.02,.08,.11,0x806044,.42,.12);
+        const deskBack=box(T,workbench,0,-.47,-6.70,24.02,.08,.11,0x806044,.42,.12);
+        // Kaki besi dan rangka penyangga meja.
+        [-10.6,10.6].forEach(x=>[-5.65,5.65].forEach(z=>{
+          const leg=new T.Mesh(new T.BoxGeometry(.36,2.65,.36),legMat);leg.position.set(x,-1.84,z);leg.castShadow=true;workbench.add(leg);
+          const foot=new T.Mesh(new T.BoxGeometry(.46,.10,.46),edgeMat);foot.position.set(x,-3.18,z);workbench.add(foot);
+        }));
+        box(T,workbench,0,-1.15,-5.55,21.1,.20,.20,0x263343,.34,.72);
+        box(T,workbench,0,-1.15,5.55,21.1,.20,.20,0x263343,.34,.72);
 
-        // Lantai putih, tidak ada bidang dinding; bayangan lembut membantu kontak visual.
-        const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshStandardMaterial({color:0xf9fbfd,roughness:.96,metalness:0}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.96;floor.receiveShadow=true;scene.add(floor);
-        // Auto-rotation seluruh meja dan semua komponen sebagai satu objek dekoratif.
+        // Alas antistatis utama di area casing dan motherboard.
+        const matMat=new T.MeshStandardMaterial({color:0x33495d,roughness:.88,metalness:.10});
+        const deskMat=new T.Mesh(new T.BoxGeometry(16.2,.035,8.2),matMat);
+        deskMat.position.set(.5,.018,-.1);deskMat.receiveShadow=true;workbench.add(deskMat);
+        const matBorder=new T.MeshStandardMaterial({color:0x8192a3,metalness:.56,roughness:.34});
+        [[.5,.045,-4.22,16.2,.035,.045],[.5,.045,4.02,16.2,.035,.045],[-7.62,.045,-.1,.045,.035,8.2],[8.62,.045,-.1,.045,.035,8.2]].forEach(([x,y,z,w,h,d])=>box(T,workbench,x,y,z,w,h,d,0x8192a3,.34,.56));
+
+        // Tray depan: komponen bebas disusun sejajar satu baris/baris kedua,
+        // bukan bertumpuk dan tidak masuk ke dalam casing.
+        const componentTray=new T.Mesh(new T.BoxGeometry(20.8,.06,3.30),new T.MeshStandardMaterial({color:0x465d70,roughness:.76,metalness:.20}));
+        componentTray.position.set(.75,.03,5.00);componentTray.receiveShadow=true;componentTray.castShadow=true;workbench.add(componentTray);
+        const trayTrim=new T.MeshStandardMaterial({color:0xa8b5c1,roughness:.30,metalness:.72});
+        [
+          [.75,.071,3.37,20.8,.022,.035],[.75,.071,6.63,20.8,.022,.035],
+          [-9.63,.071,5.0,.035,.022,3.30],[11.13,.071,5.0,.035,.022,3.30]
+        ].forEach(([x,y,z,w,h,d])=>box(T,workbench,x,y,z,w,h,d,0xa8b5c1,.30,.72));
+        box(T,workbench,-7.2,.073,3.49,4.2,.018,.12,0x42bce7,.28,.42);
+        // Label panel kecil pada bibir tray.
+        const trayLabel=document.createElement('canvas');trayLabel.width=512;trayLabel.height=96;
+        const labelCtx=trayLabel.getContext('2d');labelCtx.fillStyle='#24394c';labelCtx.fillRect(0,0,512,96);labelCtx.fillStyle='#d9efff';labelCtx.font='bold 30px Arial';labelCtx.fillText('HARDWARE COMPONENT TRAY',22,59);
+        const trayLabelTex=new T.CanvasTexture(trayLabel);if(T.SRGBColorSpace)trayLabelTex.colorSpace=T.SRGBColorSpace;
+        const trayLabelMesh=new T.Mesh(new T.PlaneGeometry(3.4,.48),new T.MeshBasicMaterial({map:trayLabelTex}));trayLabelMesh.position.set(-7.2,.085,6.675);trayLabelMesh.rotation.x=-.12;workbench.add(trayLabelMesh);
+
+        // Casing putih terbuka di area belakang-kiri: ruang kerja motherboard
+        // mengikuti susunan casing laboratorium pada simulator utama.
+        const caseGroup=new T.Group();caseGroup.position.set(-2.4,.04,.15);workbench.add(caseGroup);
+        const whiteSteelMat=new T.MeshStandardMaterial({color:0xf5f7fa,roughness:.30,metalness:.24});
+        const whiteInteriorMat=new T.MeshStandardMaterial({color:0xe7edf3,roughness:.38,metalness:.16});
+        const blackTrimMat=new T.MeshStandardMaterial({color:0x1e293b,roughness:.40,metalness:.52});
+        const caseBase=new T.Mesh(new T.BoxGeometry(8.2,.22,6.4),whiteInteriorMat);caseBase.position.set(0,.11,0);caseBase.castShadow=true;caseBase.receiveShadow=true;caseGroup.add(caseBase);
+        const backWall=new T.Mesh(new T.BoxGeometry(.25,1.44,6.4),whiteSteelMat);backWall.position.set(-3.98,.83,0);backWall.castShadow=true;caseGroup.add(backWall);
+        const topBezel=new T.Mesh(new T.BoxGeometry(8.2,1.44,.30),whiteSteelMat);topBezel.position.set(0,.83,-3.05);topBezel.castShadow=true;caseGroup.add(topBezel);
+        const frontPanel=new T.Mesh(new T.BoxGeometry(.38,1.44,6.4),whiteSteelMat);frontPanel.position.set(3.95,.83,0);frontPanel.castShadow=true;caseGroup.add(frontPanel);
+        const brandPlate=new T.Mesh(new T.PlaneGeometry(5.6,1.25),new T.MeshStandardMaterial({map:TX.createArmaggeddonCaseTexture(),roughness:.28,metalness:.14}));
+        brandPlate.rotation.y=Math.PI/2;brandPlate.position.set(4.15,.84,-.1);caseGroup.add(brandPlate);
+        const bottomTrim=new T.Mesh(new T.BoxGeometry(8.28,.12,6.48),blackTrimMat);bottomTrim.position.set(0,.05,0);caseGroup.add(bottomTrim);
+        const psuBay=new T.Mesh(new T.BoxGeometry(2.2,.18,2.3),whiteInteriorMat);psuBay.position.set(-2.7,.25,1.85);psuBay.receiveShadow=true;caseGroup.add(psuBay);
+        const board=M.buildMotherboardAssembly();board.position.set(.75,.32,-.25);board.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});caseGroup.add(board);
+        // Empat kaki casing menempel ke dasar meja/casing.
+        [[-3.45,-2.55],[3.45,-2.55],[-3.45,2.55],[3.45,2.55]].forEach(([x,z])=>box(T,caseGroup,x,.015,z,.34,.03,.34,0x65717c,.7,.22));
+
+        // Monitor di kanan-belakang, dengan stand yang benar-benar menyentuh mat.
+        const monitor=new T.Group();monitor.position.set(4.55,.03,-.45);monitor.rotation.y=-.34;workbench.add(monitor);
+        const silverStandMat=new T.MeshStandardMaterial({color:0xb8c4d0,metalness:.82,roughness:.24});
+        const monBase=new T.Mesh(new T.BoxGeometry(2.25,.07,1.35),silverStandMat);monBase.position.set(0,.035,0);monBase.castShadow=true;monitor.add(monBase);
+        const monNeck=new T.Mesh(new T.BoxGeometry(.32,1.95,.18),silverStandMat);monNeck.position.set(0,.98,-.36);monNeck.castShadow=true;monitor.add(monNeck);
+        const monBezel=new T.Mesh(new T.BoxGeometry(4.95,3.02,.11),new T.MeshStandardMaterial({color:0x101923,metalness:.76,roughness:.24}));monBezel.position.set(0,2.38,-.15);monBezel.castShadow=true;monitor.add(monBezel);
+        const screenCanvas=document.createElement('canvas');screenCanvas.width=1024;screenCanvas.height=640;
+        const sc=screenCanvas.getContext('2d');
+        const sg=sc.createLinearGradient(0,0,1024,640);sg.addColorStop(0,'#071b32');sg.addColorStop(1,'#030812');sc.fillStyle=sg;sc.fillRect(0,0,1024,640);
+        sc.fillStyle='#69d5ff';sc.font='bold 45px monospace';sc.fillText('SIMULATOR HARDWARE 3D V 1.0',58,108);
+        sc.fillStyle='#e3f2ff';sc.font='bold 35px monospace';sc.fillText('VIRTUAL PC WORKBENCH',58,184);
+        sc.fillStyle='#8edbb4';sc.font='28px monospace';sc.fillText('CPU  •  MEMORY  •  STORAGE  •  GRAPHICS',58,256);
+        sc.fillStyle='#a8bdd2';sc.font='23px monospace';sc.fillText('SYSTEM READY  /  HARDWARE LAB',58,322);
+        const screenTex=new T.CanvasTexture(screenCanvas);if(T.SRGBColorSpace)screenTex.colorSpace=T.SRGBColorSpace;
+        const display=new T.Mesh(new T.PlaneGeometry(4.78,2.76),new T.MeshBasicMaterial({map:screenTex}));display.position.set(0,2.46,-.09);monitor.add(display);
+        const chin=new T.Mesh(new T.BoxGeometry(4.95,.24,.12),new T.MeshStandardMaterial({color:0x253344,metalness:.72,roughness:.28}));chin.position.set(0,.98,-.14);monitor.add(chin);
+
+        // Komponen sama seperti tray pada simulator utama, menggunakan koordinat
+        // yang sudah dicocokkan dengan permukaan meja kerja utama.
+        function mount(model,x,y,z,scale=1,rotZ=0,rotY=0){model.position.set(x,y,z);model.scale.setScalar(scale);model.rotation.set(0,rotY,rotZ);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});workbench.add(model);return model;}
+        mount(M.buildThermalPaste3D(),-8.75,.005,4.55,.88,0,0);
+        mount(M.buildCPU3D(),-6.95,.055,4.55,.90,-.06,0);
+        mount(M.buildRAM3D(true),-4.65,.136,4.55,.88,Math.PI/2,0);
+        mount(M.buildRAM3D(true),-2.55,.136,4.55,.88,Math.PI/2,0);
+        mount(M.buildSSD3D(),-.45,.060,4.55,.88,0,0);
+        mount(M.buildCPUCooler3D([]),2.00,-.094,4.55,.74,0,0);
+        mount(M.buildVGA3D([]),4.20,.010,5.85,.67,0,0);
+        mount(M.buildPSU3D(),7.40,.060,5.72,.66,0,0);
+        mount(M.buildCable3D(),9.80,.121,5.72,.38,0,0);
+        // Bayangan lembut tambahan membuat setiap komponen tampak bertumpu pada tray.
+        function shadow(x,z,rx,rz){const sh=new T.Mesh(new T.CircleGeometry(1,40),new T.MeshBasicMaterial({color:0x07111c,transparent:true,opacity:.16,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(rx,rz,1);sh.position.set(x,.078,z);sh.renderOrder=1;workbench.add(sh);}
+        [[-8.75,4.55,.55,.25],[-6.95,4.55,.75,.48],[-4.65,4.55,.32,1.05],[-2.55,4.55,.32,1.05],[-.45,4.55,.72,.32],[2,4.55,1.0,.62],[4.2,5.85,1.35,.72],[7.4,5.72,.9,.72],[9.8,5.72,.5,.38]].forEach(a=>shadow(...a));
+
+        // Lantai hitam dan pool cahaya redup di bawah meja; latar belakang tetap
+        // hitam sehingga meja kayu, alas biru-abu, casing putih, dan hardware menonjol.
+        const floor=new T.Mesh(new T.PlaneGeometry(120,120),new T.MeshStandardMaterial({color:0x080d16,roughness:.96,metalness:.02}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.24;floor.receiveShadow=true;scene.add(floor);
+        const floorLight=new T.PointLight(0x244c78,26,34);floorLight.position.set(0,-1.4,3);scene.add(floorLight);
+
+        // Kamera terkunci; interaksi pointer dimatikan. Meja berputar pelan sebagai
+        // dekorasi login dan susunan komponennya tetap satu kesatuan.
         canvas.style.pointerEvents='none';canvas.style.touchAction='none';
         function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
         addEventListener('resize',resize,{passive:true});
         const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function animate(){raf=requestAnimationFrame(animate);if(!reduce)workbench.rotation.y+=0.00072;renderer.render(scene,camera);}
+        function animate(){raf=requestAnimationFrame(animate);if(!reduce)workbench.rotation.y+=0.00048;renderer.render(scene,camera);}
         animate();
       }catch(err){console.warn('Latar 3D login tidak tersedia:',err);canvas.style.display='none';fallback.style.display='block';}
     }
