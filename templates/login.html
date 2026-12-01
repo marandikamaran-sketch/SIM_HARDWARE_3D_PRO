@@ -3,43 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#081426" />
+  <meta name="theme-color" content="#f7fbff" />
   <meta name="description" content="Halaman akses admin SIMULATOR HARDWARE 3D V 1.0." />
   <title>Login Admin | SIMULATOR HARDWARE 3D V 1.0</title>
   <style>
-    :root{color-scheme:dark;--ink:#f4f8ff;--muted:#a9bad1;--cyan:#58d9ff;--blue:#2879ed;--line:rgba(148,190,225,.22)}
+    :root{color-scheme:light;--ink:#172b43;--muted:#61758c;--blue:#237bc8;--cyan:#1399c9;--line:#dbe6f0;--green:#15945d}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#081426;color:var(--ink)}
+    html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f7fbff;color:var(--ink)}
     body{min-height:100vh;overflow:hidden}
-    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
-    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,13,29,.96) 0%,rgba(5,13,29,.91) 34%,rgba(5,13,29,.48) 66%,rgba(5,13,29,.24) 100%),radial-gradient(circle at 78% 35%,rgba(22,154,223,.18),transparent 38%)}
-    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,11,25,.65),transparent 34%,transparent 70%,rgba(4,11,25,.22))}
-    .layout{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:minmax(320px,480px) 1fr;align-items:center;gap:clamp(24px,5vw,90px);padding:clamp(22px,5vw,76px)}
-    .brand{position:absolute;top:28px;left:clamp(22px,5vw,76px);display:flex;align-items:center;gap:12px}
-    .brand-mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:17px;color:white;background:linear-gradient(135deg,#16b8ec,#5b5be9);box-shadow:0 8px 28px rgba(27,153,234,.35)}
-    .brand-name{font-weight:900;letter-spacing:.015em;font-size:14px}.brand-sub{font-size:11px;color:var(--muted);margin-top:3px}
-    .login-card{width:100%;max-width:440px;margin-top:38px;padding:clamp(24px,4vw,38px);border:1px solid rgba(131,192,231,.27);border-radius:26px;background:linear-gradient(145deg,rgba(17,35,62,.91),rgba(7,19,39,.90));box-shadow:0 28px 90px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.08);backdrop-filter:blur(18px)}
-    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:99px;border:1px solid rgba(73,211,255,.25);background:rgba(25,168,221,.10);color:#8fe7ff;font-size:10px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
-    h1{font-size:clamp(25px,3vw,35px);line-height:1.12;margin:17px 0 9px;font-weight:950;letter-spacing:-.035em}
-    .intro{font-size:13px;line-height:1.65;color:#b8c9de;margin:0 0 26px;max-width:350px}
-    .field{margin:16px 0}.field label{display:block;margin:0 0 8px;color:#d5e7f7;font-weight:750;font-size:12px}
-    .input-wrap{position:relative}.field input{display:block;width:100%;height:49px;border:1px solid rgba(144,184,219,.25);border-radius:13px;padding:0 14px;background:rgba(3,13,29,.72);color:#fff;font-size:14px;outline:none;transition:border .2s,box-shadow .2s}
-    .field input:focus{border-color:#42c8fa;box-shadow:0 0 0 3px rgba(56,189,248,.14)}.field input::placeholder{color:#6f849f}
-    .toggle-pass{position:absolute;right:7px;top:7px;height:35px;padding:0 10px;border:0;border-radius:9px;background:rgba(76,105,139,.22);color:#c4d7e9;font-size:11px;font-weight:750;cursor:pointer}
-    .submit{width:100%;height:50px;margin-top:11px;border:0;border-radius:13px;color:#041322;font-size:14px;font-weight:950;letter-spacing:.01em;background:linear-gradient(105deg,#63e3ef,#54b7ff 52%,#9a9bff);box-shadow:0 10px 25px rgba(37,164,220,.22);cursor:pointer;transition:transform .18s,filter .18s}
-    .submit:hover{filter:brightness(1.07);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
-    .message{min-height:20px;margin:12px 0 0;color:#ffb8b8;font-size:12px;line-height:1.5}.message.ok{color:#8de8bd}
-    .foot{margin-top:22px;padding-top:16px;border-top:1px solid rgba(157,190,219,.13);display:flex;justify-content:space-between;gap:12px;color:#8298b2;font-size:10px}
-    .visual-note{align-self:end;justify-self:end;margin:0 0 12px 0;text-align:right;color:#9db8d0;font-size:11px;letter-spacing:.03em;text-shadow:0 2px 10px #001}
-    .visual-note strong{display:block;color:#e1f5ff;font-size:13px;margin-bottom:5px}
-    .corner-glow{position:fixed;width:38vw;height:38vw;right:4vw;top:12vh;border-radius:50%;background:rgba(27,155,235,.08);filter:blur(70px);pointer-events:none;z-index:1}
-    @media(max-width:850px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:92px 20px 30px}.login-card{margin:0 auto;max-width:430px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(5,13,29,.88),rgba(5,13,29,.67)),linear-gradient(0deg,rgba(5,13,29,.6),transparent)}.brand{left:20px;top:20px}}
-    @media(prefers-reduced-motion:reduce){.submit{transition:none}}
+    #workbench-scene{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0;background:#f7fbff}
+    .ambient{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(248,251,255,.98) 0%,rgba(248,251,255,.94) 29%,rgba(248,251,255,.78) 47%,rgba(248,251,255,.13) 76%,rgba(248,251,255,.05) 100%)}
+    .ambient:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(238,246,253,.48),transparent 30%,transparent 76%,rgba(255,255,255,.30))}
+    .layout{position:relative;z-index:2;min-height:100vh;display:grid;grid-template-columns:minmax(320px,470px) 1fr;align-items:center;gap:clamp(22px,4vw,70px);padding:clamp(22px,4.5vw,72px)}
+    .brand{position:absolute;top:25px;left:clamp(22px,4.5vw,72px);display:flex;align-items:center;gap:12px;z-index:3}
+    .brand-mark{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:950;font-size:17px;color:white;background:linear-gradient(135deg,#14a9df,#5269de);box-shadow:0 8px 24px rgba(40,126,206,.22)}
+    .brand-name{font-weight:950;letter-spacing:.012em;font-size:14px;color:#183653}.brand-sub{font-size:11px;color:#627991;margin-top:3px}
+    .login-card{width:100%;max-width:455px;margin-top:34px;padding:clamp(24px,3.5vw,37px);border:1px solid rgba(196,214,231,.95);border-radius:25px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(249,252,255,.96));box-shadow:0 24px 72px rgba(45,78,111,.17),0 3px 10px rgba(45,78,111,.06),inset 0 1px #fff;backdrop-filter:blur(14px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;border:1px solid #c8e6f8;background:#edf8ff;color:#176f9e;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(26px,3vw,36px);line-height:1.1;margin:17px 0 9px;font-weight:950;letter-spacing:-.035em;color:#18314c}
+    .intro{font-size:13px;line-height:1.65;color:#5c7187;margin:0 0 23px;max-width:365px}
+    .field{margin:15px 0}.field label{display:block;margin:0 0 8px;color:#304b67;font-weight:850;font-size:12px}
+    .input-wrap{position:relative}.field input{display:block;width:100%;height:49px;border:1px solid #cbd9e7;border-radius:13px;padding:0 14px;background:#fff;color:#18324d;font-size:14px;outline:none;transition:border .2s,box-shadow .2s,background .2s}
+    .field input:focus{border-color:#299bd1;box-shadow:0 0 0 3px rgba(41,155,209,.13)}.field input::placeholder{color:#91a2b3}.field input.invalid{border-color:#dc5555;background:#fffafa;box-shadow:0 0 0 3px rgba(220,85,85,.09)}
+    .toggle-pass{position:absolute;right:7px;top:7px;height:35px;padding:0 10px;border:0;border-radius:9px;background:#edf3f8;color:#47627c;font-size:11px;font-weight:850;cursor:pointer}
+    .help-line{display:flex;align-items:center;gap:9px;margin:3px 0 12px;color:#61758a;font-size:12px;font-weight:700}
+    .whatsapp-link{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:50%;background:#e5f8ed;border:1px solid #b9e8ca;color:#159b58;box-shadow:0 3px 9px rgba(21,155,88,.10);transition:transform .18s,background .18s}
+    .whatsapp-link:hover{transform:translateY(-2px);background:#d4f4e1}.whatsapp-link svg{width:20px;height:20px;display:block}
+    .submit{width:100%;height:50px;margin-top:7px;border:0;border-radius:13px;color:#fff;font-size:14px;font-weight:950;letter-spacing:.01em;background:linear-gradient(105deg,#128dbd,#2779d0 55%,#5868cf);box-shadow:0 9px 22px rgba(34,126,194,.22);cursor:pointer;transition:transform .18s,filter .18s}
+    .submit:hover{filter:brightness(1.06);transform:translateY(-1px)}.submit:disabled{opacity:.65;cursor:wait;transform:none}
+    .message{min-height:20px;margin:11px 0 0;color:#b33131;font-size:12px;font-weight:750;line-height:1.5}.message.ok{color:#16834e}.message.error{color:#b52e35}
+    .foot{margin-top:19px;padding-top:15px;border-top:1px solid #e5edf4;display:flex;justify-content:space-between;gap:12px;color:#7b8fa3;font-size:10px}
+    .visual-note{align-self:end;justify-self:end;margin:0 0 14px 0;text-align:right;color:#49627b;font-size:11px;letter-spacing:.025em;text-shadow:0 1px 3px rgba(255,255,255,.85);background:rgba(255,255,255,.76);border:1px solid rgba(214,228,240,.8);padding:11px 15px;border-radius:13px;box-shadow:0 6px 24px rgba(55,91,124,.08)}
+    .visual-note strong{display:block;color:#244965;font-size:13px;margin-bottom:4px}
+    #workbench-fallback{display:none;position:fixed;inset:0;z-index:0;overflow:hidden;perspective:900px;background:linear-gradient(135deg,#fbfdff,#edf5fb)}
+    .fallback-table{position:absolute;width:min(76vw,980px);height:min(38vw,420px);left:54%;top:55%;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg);animation:benchTurn 24s linear infinite}
+    .fallback-top{position:absolute;inset:0;background:linear-gradient(145deg,#fdfefe,#dce5ed);border:10px solid #b9c8d5;border-radius:25px;box-shadow:0 35px 55px rgba(60,86,112,.22);transform:translateZ(25px)}
+    .fallback-mat{position:absolute;left:13%;top:13%;width:73%;height:74%;background:linear-gradient(135deg,#34475a,#1e2e40);border:7px solid #dce5ed;border-radius:12px;transform:translateZ(44px)}
+    .fallback-board{position:absolute;left:37%;top:29%;width:28%;height:43%;background:linear-gradient(135deg,#0b5839,#0d352e);border:5px solid #bdc9d3;border-radius:8px;transform:translateZ(62px);box-shadow:0 12px 18px #1a2d4035}
+    .fallback-cpu{position:absolute;left:47%;top:39%;width:9%;height:17%;background:linear-gradient(135deg,#dce4ec,#8b9baa);border:4px solid #1d2732;transform:translateZ(78px)}
+    .fallback-ram{position:absolute;left:32%;top:32%;width:3%;height:34%;border-radius:4px;background:linear-gradient(90deg,#08723f,#183e2f);border:2px solid #d8b04d;transform:translateZ(74px)}
+    .fallback-ram.r2{left:28%;transform:translateZ(74px)}
+    .fallback-gpu{position:absolute;left:65%;top:43%;width:18%;height:14%;background:linear-gradient(135deg,#222f3e,#647484);border:3px solid #c3d0dc;border-radius:5px;transform:translateZ(62px)}
+    .fallback-psu{position:absolute;left:77%;top:17%;width:13%;height:17%;background:linear-gradient(135deg,#303c49,#131e29);border:3px solid #a7b5c3;transform:translateZ(60px)}
+    @keyframes benchTurn{0%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg) rotateY(0deg)}100%{transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-19deg) rotateY(360deg)}}
+    @media(max-width:900px){body{overflow:auto}.layout{grid-template-columns:1fr;align-items:center;justify-items:center;padding:90px 18px 28px}.login-card{margin:0 auto;max-width:440px}.visual-note{display:none}.ambient{background:linear-gradient(90deg,rgba(248,251,255,.96),rgba(248,251,255,.80))}.brand{left:18px;top:18px}.fallback-table{left:50%;top:28%;width:95vw;height:46vw;opacity:.7}}
+    @media(prefers-reduced-motion:reduce){.submit,.whatsapp-link{transition:none}.fallback-table{animation:none}}
   </style>
 </head>
 <body>
   <canvas id="workbench-scene" aria-hidden="true"></canvas>
-  <div class="ambient" aria-hidden="true"></div><div class="corner-glow" aria-hidden="true"></div>
+  <div id="workbench-fallback" aria-hidden="true"><div class="fallback-table"><div class="fallback-top"></div><div class="fallback-mat"></div><div class="fallback-board"></div><div class="fallback-cpu"></div><div class="fallback-ram"></div><div class="fallback-ram r2"></div><div class="fallback-gpu"></div><div class="fallback-psu"></div></div></div>
+  <div class="ambient" aria-hidden="true"></div>
   <header class="brand">
     <div class="brand-mark">3D</div>
     <div><div class="brand-name">SIMULATOR HARDWARE 3D V 1.0</div><div class="brand-sub">Laboratorium Perakitan Komputer Virtual</div></div>
@@ -47,9 +61,9 @@
   <main class="layout">
     <section class="login-card" aria-labelledby="login-title">
       <div class="eyebrow"><span>●</span> ADMIN ACCESS PORTAL</div>
-      <h1 id="login-title">Selamat datang,<br><span style="color:#69d9ff">Pengelola Lab!</span></h1>
+      <h1 id="login-title">Selamat datang,<br><span style="color:#238cc0">Pengelola Lab!</span></h1>
       <p class="intro">Masuk untuk membuka laboratorium pembelajaran 3D, mengelola praktikum, melihat rekap nilai, dan menggunakan seluruh fitur simulator.</p>
-      <form id="login-form" autocomplete="on">
+      <form id="login-form" autocomplete="on" novalidate>
         <div class="field">
           <label for="username">Username Admin</label>
           <input id="username" name="username" type="text" placeholder="Masukkan username" autocomplete="username" required maxlength="80" autofocus />
@@ -61,99 +75,158 @@
             <button class="toggle-pass" type="button" id="toggle-password" aria-label="Tampilkan password">Lihat</button>
           </div>
         </div>
+        <div class="help-line">
+          <span>Butuh bantuan? Hubungi Admin</span>
+          <a class="whatsapp-link" href="https://wa.me/6285863517173?text=Halo%20Admin%2C%20saya%20membutuhkan%20bantuan%20untuk%20login%20SIMULATOR%20HARDWARE%203D%20V%201.0." target="_blank" rel="noopener noreferrer" aria-label="Hubungi Admin melalui WhatsApp" title="Hubungi Admin melalui WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.52 3.48A11.8 11.8 0 0 0 12.13 0C5.58 0 .24 5.33.24 11.89c0 2.1.55 4.15 1.59 5.96L.13 24l6.31-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.33 11.89-11.89 0-3.17-1.24-6.15-3.5-8.43ZM12.13 21.78h-.01a9.85 9.85 0 0 1-5.02-1.37l-.36-.21-3.75.98 1-3.66-.24-.38a9.83 9.83 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89a9.82 9.82 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.88-9.9 9.88Zm5.43-7.4c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.88-.78-1.47-1.74-1.64-2.04-.18-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.35.2 1.86.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg>
+          </a>
+        </div>
         <button class="submit" id="submit-login" type="submit">MASUK KE LABORATORIUM <span aria-hidden="true">→</span></button>
         <p class="message" id="login-message" role="status" aria-live="polite"></p>
       </form>
       <div class="foot"><span>© 2026 SMPIT Sahabat Alam</span><span>ADMIN • SECURE SESSION</span></div>
     </section>
-    <div class="visual-note"><strong>VIRTUAL PC WORKBENCH</strong>Meja perakitan 3D berputar otomatis · tampilan dekoratif</div>
+    <div class="visual-note"><strong>VIRTUAL PC WORKBENCH</strong>Meja kerja 3D dengan komponen perakitan komputer · berputar otomatis</div>
   </main>
 
   <script>
   (function(){
     const form=document.getElementById('login-form'),msg=document.getElementById('login-message'),btn=document.getElementById('submit-login');
+    const user=document.getElementById('username'),pass=document.getElementById('password');
+    function clearInvalid(){user.classList.remove('invalid');pass.classList.remove('invalid');}
+    user.addEventListener('input',clearInvalid);pass.addEventListener('input',clearInvalid);
     document.getElementById('toggle-password').addEventListener('click',function(){
-      const input=document.getElementById('password');const show=input.type==='password';input.type=show?'text':'password';this.textContent=show?'Tutup':'Lihat';this.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');
+      const show=pass.type==='password';pass.type=show?'text':'password';this.textContent=show?'Tutup':'Lihat';this.setAttribute('aria-label',show?'Sembunyikan password':'Tampilkan password');
     });
     form.addEventListener('submit',async function(e){
-      e.preventDefault();msg.className='message';msg.textContent='Memeriksa akses admin...';btn.disabled=true;
-      const payload={username:document.getElementById('username').value.trim(),password:document.getElementById('password').value};
+      e.preventDefault();clearInvalid();msg.className='message';
+      if(!user.value.trim()||!pass.value){msg.textContent='Silakan isi username dan password terlebih dahulu.';(!user.value.trim()?user:pass).focus();return;}
+      msg.textContent='Memeriksa akses admin...';btn.disabled=true;
+      const payload={username:user.value.trim(),password:pass.value};
       try{
-        const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(payload)});
+        const response=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',cache:'no-store',body:JSON.stringify(payload)});
         const data=await response.json().catch(()=>({}));
-        if(!response.ok||!data.success)throw new Error(data.message||'Login gagal. Periksa username dan password.');
+        if(response.status===401){
+          msg.className='message error';msg.textContent='Username atau password salah. Periksa kembali data login Anda.';
+          user.classList.add('invalid');pass.classList.add('invalid');pass.value='';pass.focus();btn.disabled=false;return;
+        }
+        if(response.status===503){msg.className='message error';msg.textContent='Akun admin belum dikonfigurasi. Hubungi pengelola sistem.';btn.disabled=false;return;}
+        if(!response.ok||!data.success)throw new Error(data.message||'Login belum berhasil. Silakan coba kembali.');
+        try{sessionStorage.setItem('sim_hw_admin_tab_v1','active');}catch(storageError){throw new Error('Browser memblokir penyimpanan sesi tab. Aktifkan penyimpanan situs lalu coba lagi.');}
         msg.className='message ok';msg.textContent='Login berhasil. Membuka laboratorium...';
         window.location.replace(data.redirect||'/');
-      }catch(error){msg.textContent=error.message||'Tidak dapat menghubungi server. Coba kembali.';btn.disabled=false;}
+      }catch(error){msg.className='message error';msg.textContent=error.message||'Tidak dapat menghubungi server. Coba kembali.';btn.disabled=false;}
     });
   })();
   </script>
   <script>
   (function(){
     const canvas=document.getElementById('workbench-scene');let renderer=null,raf=0;
+    const fallback=document.getElementById('workbench-fallback');
     function loadFirst(urls){let i=0;return new Promise((resolve,reject)=>{function next(){if(i>=urls.length){reject(new Error('Pustaka 3D tidak tersedia'));return;}const s=document.createElement('script');s.src=urls[i++];s.onload=()=>resolve();s.onerror=()=>{s.remove();next();};document.head.appendChild(s);}next();});}
     function loadOne(url){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=url;s.onload=resolve;s.onerror=()=>reject(new Error('Gagal memuat '+url));document.head.appendChild(s);});}
-    function box(T,group,x,y,z,w,h,d,color,roughness=.48,metalness=.15){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshStandardMaterial({color,roughness,metalness}));m.position.set(x,y,z);group.add(m);return m;}
-    function mountModel(T,stage,model,x,y,z,scale=1,rz=0){model.position.set(x,y,z);model.scale.setScalar(scale);model.rotation.z=rz;stage.add(model);}
+    function box(T,group,x,y,z,w,h,d,color,roughness=.48,metalness=.15){const material=new T.MeshStandardMaterial({color,roughness,metalness});const m=new T.Mesh(new T.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;group.add(m);return m;}
+    function mountModel(T,stage,model,x,y,z,scale=1,rz=0){model.position.set(x,y,z);model.scale.setScalar(scale);model.rotation.z=rz;model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});stage.add(model);return model;}
+    function addContactShadow(T,stage,x,z,rx,rz){const m=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshBasicMaterial({color:0x52677c,transparent:true,opacity:.12,depthWrite:false}));m.rotation.x=-Math.PI/2;m.scale.set(rx,rz,1);m.position.set(x,.006,z);m.renderOrder=1;stage.add(m);}
     async function boot(){
       try{
         await loadFirst(['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://unpkg.com/three@0.128.0/build/three.min.js']);
         await loadOne('/static/js/textures_pbr.js');
         await loadOne('/static/js/models_3d.js');
         const T=window.THREE,M=window.HardwareModels3D;
-        if(!T||!M)throw new Error('Model 3D belum tersedia');
-        renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'low-power'});
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.45));renderer.setSize(innerWidth,innerHeight);
-        if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;
-        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
-        const scene=new T.Scene();scene.fog=new T.Fog(0x09182a,13,34);
-        const camera=new T.PerspectiveCamera(37,innerWidth/innerHeight,.1,80);camera.position.set(8.5,7.5,12.5);camera.lookAt(1.2,-.05,0);
-        scene.add(new T.HemisphereLight(0xc8e8ff,0x263143,2.0));
-        const key=new T.DirectionalLight(0xffedcf,2.8);key.position.set(-5,9,7);scene.add(key);
-        const rim=new T.PointLight(0x24bfff,42,22);rim.position.set(5,4,-5);scene.add(rim);
-        const table=new T.Group();scene.add(table);
-        box(T,table,0,-.88,0,13,.34,8.5,0x725136,.58,.12);
-        box(T,table,0,-1.08,0,13.15,.12,8.65,0x26384a,.36,.55);
-        // Garis tepi meja dan alas antistatis.
-        box(T,table,0,-.695,0,10.9,.025,6.6,0x182a3b,.82,.12);
-        const stage=new T.Group();stage.position.set(1.0,-.66,0);table.add(stage);
-        // Motherboard sebagai pusat meja perakitan.
-        mountModel(T,stage,M.buildMotherboardAssembly(),-.25,.02,-.15,.77,-.10);
-        // Komponen individual disusun mengelilingi motherboard, bukan bertumpuk.
-        mountModel(T,stage,M.buildCPU3D(),-3.35,.10,1.60,1.0,-.08);
-        mountModel(T,stage,M.buildRAM3D(true),-3.35,.08,-.40,.92,Math.PI/2);
-        mountModel(T,stage,M.buildRAM3D(true),-3.35,.08,.30,.92,Math.PI/2);
-        mountModel(T,stage,M.buildSSD3D(),-2.75,.09,-1.55,.87,Math.PI/2);
-        const cooler=M.buildCPUCooler3D([]);mountModel(T,stage,cooler,3.05,-.10,1.30,.77,0);
-        const gpu=M.buildVGA3D([]);mountModel(T,stage,gpu,3.55,-.25,-.55,.70,0);
-        mountModel(T,stage,M.buildPSU3D(),3.45,-.03,-2.45,.68,0);
-        // Casing putih sebagai objek latar di meja.
-        const caseGroup=new T.Group();stage.add(caseGroup);caseGroup.position.set(5.0,-.68,.45);caseGroup.rotation.y=-.22;
-        const white=new T.MeshStandardMaterial({color:0xe8edf2,metalness:.34,roughness:.32});
-        const glass=new T.MeshStandardMaterial({color:0x183047,metalness:.58,roughness:.18,transparent:true,opacity:.62});
-        box(T,caseGroup,0,1.12,0,1.8,2.24,1.28,0xe5eaf0,.29,.42);
-        box(T,caseGroup,-.01,1.17,.66,1.55,1.92,.035,0x1a2d43,.18,.58);
+        if(!T||!M)throw new Error('Builder model 3D tidak tersedia');
+        renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'low-power'});
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));renderer.setSize(innerWidth,innerHeight);
+        renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+        if(T.SRGBColorSpace)renderer.outputColorSpace=T.SRGBColorSpace;else if('outputEncoding' in renderer)renderer.outputEncoding=T.sRGBEncoding;
+        renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+        const scene=new T.Scene();scene.background=new T.Color(0xf7fbff);scene.fog=new T.Fog(0xf7fbff,28,62);
+        const camera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(12.5,9.2,16.8);camera.lookAt(.3,-.55,0);
+        scene.add(new T.HemisphereLight(0xffffff,0xc5d1dc,2.15));
+        const key=new T.DirectionalLight(0xffffff,3.1);key.position.set(-5,12,9);key.castShadow=true;key.shadow.mapSize.width=2048;key.shadow.mapSize.height=2048;key.shadow.camera.left=-16;key.shadow.camera.right=16;key.shadow.camera.top=14;key.shadow.camera.bottom=-14;key.shadow.bias=-.00025;scene.add(key);
+        const fill=new T.DirectionalLight(0xddeeff,1.5);fill.position.set(10,7,-7);scene.add(fill);
+        const rim=new T.PointLight(0xffffff,18,30);rim.position.set(-8,5,-5);scene.add(rim);
+
+        // Meja kerja berputar sebagai satu kesatuan: permukaan, kaki, alas, casing,
+        // monitor, motherboard, dan seluruh komponen tetap berada di atas meja.
+        const workbench=new T.Group();scene.add(workbench);
+        const deskTop=box(T,workbench,0,-.95,0,18,.22,9.6,0xf0f3f6,.64,.08);
+        const deskEdge=box(T,workbench,0,-1.065,0,18.04,.055,9.64,0xc8d2dc,.36,.56);
+        // Kaki meja dan rangka penyangga; seluruh kaki berhenti tepat di atas lantai.
+        [-8.15,8.15].forEach(x=>[-4.15,4.15].forEach(z=>{
+          box(T,workbench,x,-2.00,z,.24,1.88,.24,0xb8c3cd,.30,.76);
+          box(T,workbench,x,-2.925,z,.34,.06,.34,0x8796a4,.38,.72);
+        }));
+        box(T,workbench,0,-1.20,-4.05,16.1,.20,.18,0xaab6c1,.34,.7);
+        box(T,workbench,0,-1.20,4.05,16.1,.20,.18,0xaab6c1,.34,.7);
+        box(T,workbench,-8.05,-1.20,0,.18,.20,8.1,0xaab6c1,.34,.7);
+        box(T,workbench,8.05,-1.20,0,.18,.20,8.1,0xaab6c1,.34,.7);
+        // Alas antistatis di atas meja. Tidak ada dinding atau panel vertikal di belakang objek.
+        box(T,workbench,0,-.815,0,15.8,.05,7.75,0x26384a,.91,.12);
+        box(T,workbench,0,-.787,-3.88,15.35,.012,.035,0x9eafbd,.4,.55);
+        box(T,workbench,0,-.787,3.88,15.35,.012,.035,0x9eafbd,.4,.55);
+
+        const stage=new T.Group();stage.position.set(0,-.785,0);workbench.add(stage);
+        // Motherboard di pusat area kerja: sisi bawah PCB berada sedikit di atas alas.
+        mountModel(T,stage,M.buildMotherboardAssembly(),-.25,.072,-.12,.74,-.08);
+        // Komponen lepas tersusun di sisi kiri dan kanan dengan jarak antarbenda.
+        mountModel(T,stage,M.buildCPU3D(),-4.62,.032,1.55,.90,-.06);
+        mountModel(T,stage,M.buildThermalPaste3D(),-4.55,-.026,2.55,.88,0);
+        mountModel(T,stage,M.buildRAM3D(true),-4.55,.030,.48,.88,Math.PI/2);
+        mountModel(T,stage,M.buildRAM3D(true),-4.55,.030,-.34,.88,Math.PI/2);
+        mountModel(T,stage,M.buildSSD3D(),-4.55,.030,-1.55,.88,Math.PI/2);
+        mountModel(T,stage,M.buildCPUCooler3D([]),3.78,-.132,2.05,.74,0);
+        mountModel(T,stage,M.buildVGA3D([]),4.02,-.035,-.05,.67,0);
+        mountModel(T,stage,M.buildPSU3D(),4.18,.025,-2.55,.66,0);
+        // Kabel utama dibentangkan melingkar rapi pada bagian depan alas, tidak melintasi komponen.
+        mountModel(T,stage,M.buildCable3D(),-.05,.16,3.35,.40,0);
+
+        // Casing putih dengan panel kaca berada di area kanan belakang meja, bukan menembus meja.
+        const caseGroup=new T.Group();stage.add(caseGroup);caseGroup.position.set(7.25,.012,-.08);caseGroup.rotation.y=-.16;
+        const caseWhite=new T.MeshStandardMaterial({color:0xf4f6f8,metalness:.28,roughness:.32});
+        const caseFrame=new T.MeshStandardMaterial({color:0xd1d9e1,metalness:.54,roughness:.28});
+        const glass=new T.MeshStandardMaterial({color:0x9db5c8,metalness:.22,roughness:.12,transparent:true,opacity:.30});
+        box(T,caseGroup,0,1.12,0,1.82,2.24,1.30,0xf0f3f6,.28,.42);
+        box(T,caseGroup,-.01,1.17,.665,1.60,1.94,.035,0x243446,.22,.55);
+        box(T,caseGroup,-.01,1.17,.692,1.48,1.82,.012,0x9eb4c7,.16,.2);
+        // Tiga kipas depan dengan cincin dan hub agar casing terbaca sebagai casing PC nyata.
         for(let i=0;i<3;i++){
-          const fan=new T.Mesh(new T.TorusGeometry(.22,.035,8,28),new T.MeshStandardMaterial({color:0x48c8f3,metalness:.5,roughness:.22,emissive:0x063044}));fan.position.set(-.45+i*.45,1.18,.70);caseGroup.add(fan);
-          const hub=new T.Mesh(new T.CylinderGeometry(.055,.055,.045,20),white);hub.rotation.x=Math.PI/2;hub.position.set(-.45+i*.45,1.18,.70);caseGroup.add(hub);
+          const x=-.48+i*.48;
+          const ring=new T.Mesh(new T.TorusGeometry(.205,.024,10,40),new T.MeshStandardMaterial({color:0x5bbde0,metalness:.5,roughness:.23,emissive:0x123b50,emissiveIntensity:.16}));ring.position.set(x,1.18,.716);caseGroup.add(ring);
+          const hub=new T.Mesh(new T.CylinderGeometry(.052,.052,.045,24),caseFrame);hub.rotation.x=Math.PI/2;hub.position.set(x,1.18,.718);caseGroup.add(hub);
+          for(let b=0;b<7;b++){
+            const blade=new T.Mesh(new T.BoxGeometry(.035,.135,.012),new T.MeshStandardMaterial({color:0x607587,metalness:.3,roughness:.35}));blade.position.set(x,1.18,.719);blade.rotation.z=b*Math.PI*2/7;caseGroup.add(blade);
+          }
         }
-        // Monitor dekoratif di belakang meja.
-        const monitor=new T.Group();stage.add(monitor);monitor.position.set(-4.65,.0,-2.65);monitor.rotation.y=.2;
-        box(T,monitor,0,1.05,0,2.15,1.34,.12,0x101a28,.25,.72);
-        box(T,monitor,0,1.05,.075,2.00,1.18,.025,0x1269a2,.20,.24);
-        box(T,monitor,0,.28,-.02,.12,.62,.12,0x8897a5,.3,.72);
-        box(T,monitor,0,-.03,.02,.78,.09,.48,0xaeb9c3,.3,.65);
-        // Auto-rotation dekoratif. Tidak ada OrbitControls maupun pointer handler.
+        // Panel atas dan empat kaki karet kecil; kaki tepat menyentuh mat.
+        box(T,caseGroup,0,2.245,0,1.55,.025,1.05,caseWhite,.3,.3);
+        [[-.68,-.48],[.68,-.48],[-.68,.48],[.68,.48]].forEach(([x,z])=>box(T,caseGroup,x,.015,z,.16,.03,.16,0x7c8791,.8,.08));
+
+        // Monitor di sisi kiri belakang: dudukan menyentuh permukaan meja dan tidak menembus.
+        const monitor=new T.Group();stage.add(monitor);monitor.position.set(-7.02,.092,-2.78);monitor.rotation.y=.10;
+        box(T,monitor,0,1.05,0,2.15,1.34,.13,0x263746,.23,.68);
+        box(T,monitor,0,1.05,.075,2.02,1.20,.025,0xc7e8f8,.20,.18);
+        box(T,monitor,0,.28,-.015,.14,.60,.14,0x9caab7,.3,.72);
+        box(T,monitor,0,-.035,.035,.86,.09,.52,0xc3ccd4,.31,.58);
+        // Layar monitor menampilkan ilustrasi BIOS sederhana.
+        const screenText=document.createElement('canvas');screenText.width=512;screenText.height=300;
+        const ctx=screenText.getContext('2d');ctx.fillStyle='#102d49';ctx.fillRect(0,0,512,300);ctx.fillStyle='#d7f0ff';ctx.font='bold 30px monospace';ctx.fillText('PC LAB • READY',34,72);ctx.font='20px monospace';ctx.fillStyle='#82d8ff';ctx.fillText('CPU  •  MEMORY  •  STORAGE',34,122);ctx.fillStyle='#a9f0c5';ctx.fillText('SYSTEM WORKBENCH',34,174);
+        const screenTex=new T.CanvasTexture(screenText);if(T.SRGBColorSpace)screenTex.colorSpace=T.SRGBColorSpace;
+        const screen=new T.Mesh(new T.PlaneGeometry(1.91,1.12),new T.MeshBasicMaterial({map:screenTex}));screen.position.set(0,1.05,.091);monitor.add(screen);
+
+        // Lantai putih, tidak ada bidang dinding; bayangan lembut membantu kontak visual.
+        const floor=new T.Mesh(new T.PlaneGeometry(100,100),new T.MeshStandardMaterial({color:0xf9fbfd,roughness:.96,metalness:0}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.96;floor.receiveShadow=true;scene.add(floor);
+        // Auto-rotation seluruh meja dan semua komponen sebagai satu objek dekoratif.
         canvas.style.pointerEvents='none';canvas.style.touchAction='none';
         function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
         addEventListener('resize',resize,{passive:true});
         const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        function animate(){raf=requestAnimationFrame(animate);if(!reduce)stage.rotation.y+=0.00075;renderer.render(scene,camera);}
+        function animate(){raf=requestAnimationFrame(animate);if(!reduce)workbench.rotation.y+=0.00072;renderer.render(scene,camera);}
         animate();
-      }catch(err){console.warn('Latar 3D login tidak tersedia:',err);canvas.style.display='none';}
+      }catch(err){console.warn('Latar 3D login tidak tersedia:',err);canvas.style.display='none';fallback.style.display='block';}
     }
     boot();
-    window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);if(renderer)renderer.dispose();});
+    window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);if(renderer){renderer.dispose();renderer.forceContextLoss&&renderer.forceContextLoss();}});
   })();
   </script>
 </body>

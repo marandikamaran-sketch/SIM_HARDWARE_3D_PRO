@@ -3,6 +3,42 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        // Sesi admin terikat pada tab browser yang melakukan login.
+        // sessionStorage hilang ketika tab ditutup; tab baru wajib kembali login.
+        (function () {
+            var key = 'sim_hw_admin_tab_v1';
+            function hasTabAccess() {
+                try { return sessionStorage.getItem(key) === 'active'; }
+                catch (_) { return false; }
+            }
+            function returnToLogin() {
+                if (window.__SIM_RETURNING_TO_LOGIN__) return;
+                window.__SIM_RETURNING_TO_LOGIN__ = true;
+                document.documentElement.classList.add('sim-session-pending');
+                fetch('/api/logout', { method: 'POST', credentials: 'same-origin', keepalive: true, cache: 'no-store' })
+                    .catch(function () {})
+                    .finally(function () { window.location.replace('/login?fresh=1'); });
+            }
+            window.__SIM_TAB_ACCESS__ = hasTabAccess();
+            if (!window.__SIM_TAB_ACCESS__) {
+                document.documentElement.classList.add('sim-session-pending');
+                document.addEventListener('DOMContentLoaded', returnToLogin, { once: true });
+            }
+            window.addEventListener('pagehide', function () {
+                if (!hasTabAccess()) return;
+                try { sessionStorage.removeItem(key); } catch (_) {}
+                var payload = new Blob(['{}'], { type: 'application/json' });
+                if (!navigator.sendBeacon || !navigator.sendBeacon('/api/logout', payload)) {
+                    fetch('/api/logout', { method: 'POST', credentials: 'same-origin', keepalive: true, cache: 'no-store' }).catch(function () {});
+                }
+            });
+            window.addEventListener('pageshow', function (event) {
+                if (event.persisted && !hasTabAccess()) returnToLogin();
+            });
+        })();
+    </script>
+    <style>html.sim-session-pending body{visibility:hidden!important}</style>
     <meta name="description" content="SIMULATOR HARDWARE 3D V 1.0 — Media Pembelajaran Interaktif Perakitan Perangkat Keras Komputer 3D Realistis Kelas VII SMP/MTs." />
     <meta property="og:title" content="SIMULATOR HARDWARE 3D V 1.0 | Simulator Rakit PC Realistis" />
     <meta property="og:description" content="Belajar merakit komponen komputer asli dalam tampilan 3D interaktif lengkap dengan kuis evaluasi & sertifikat praktikum." />
@@ -510,6 +546,7 @@
 
     <script>
         async function logoutAdmin() {
+            try { sessionStorage.removeItem('sim_hw_admin_tab_v1'); } catch (_) {}
             const button = document.getElementById('btn-admin-logout');
             if (button) { button.disabled = true; button.textContent = 'Keluar...'; }
             try {

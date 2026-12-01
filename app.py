@@ -199,7 +199,7 @@ class LocalFallbackHandler(BaseHTTPRequestHandler):
             token = secrets.token_urlsafe(36)
             self.SESSION_TOKENS[token] = time.time() + 8 * 60 * 60
             secure = "; Secure" if self.headers.get("X-Forwarded-Proto", "").lower() == "https" else ""
-            cookie = f"sim_hw_admin_session={token}; Path=/; Max-Age=28800; HttpOnly; SameSite=Lax{secure}"
+            cookie = f"sim_hw_admin_session={token}; Path=/; HttpOnly; SameSite=Lax{secure}"
             self._send_json({"success": True, "message": "Login berhasil.", "redirect": "/"}, 200, {"Set-Cookie": cookie})
             return
 

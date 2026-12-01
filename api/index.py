@@ -44,6 +44,7 @@ app.config.update(
     SESSION_COOKIE_SAMESITE="Lax",
     SESSION_COOKIE_SECURE=bool(os.environ.get("VERCEL")),
     PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
+    SESSION_REFRESH_EACH_REQUEST=False,
 )
 
 
@@ -64,6 +65,11 @@ def require_admin_login():
 
 @app.route("/login", methods=["GET"])
 def login_page():
+    # fresh=1 dipakai ketika tab ditutup: bersihkan sesi server meskipun cookie
+    # lama masih tertinggal, lalu tampilkan formulir login kembali.
+    if request.args.get("fresh") == "1":
+        session.clear()
+        return render_template("login.html")
     if session.get("is_admin"):
         return redirect(url_for("home"))
     return render_template("login.html")
@@ -84,7 +90,9 @@ def login_submit():
     if not (valid_user and valid_password):
         return jsonify({"success": False, "message": "Username atau password tidak sesuai."}), 401
     session.clear()
-    session.permanent = True
+    # Cookie sesi non-persisten: berakhir ketika browser ditutup.
+    # sessionStorage + pagehide pada frontend membatasi akses per-tab.
+    session.permanent = False
     session["is_admin"] = True
     session["admin_user"] = str(expected_user)
     return jsonify({"success": True, "message": "Login berhasil.", "redirect": "/"})
