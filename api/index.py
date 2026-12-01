@@ -9,6 +9,8 @@ Mendukung deployment cloud Vercel (dengan Custom Domain), akses lintas server
 
 import os
 import sys
+import hmac
+from datetime import timedelta
 from pathlib import Path
 
 # Pastikan root proyek selalu terdaftar di sys.path saat dijalankan di Vercel
@@ -16,8 +18,9 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from flask import Flask, Response, jsonify, render_template, request, send_from_directory
+from flask import Flask, Response, jsonify, render_template, request, send_from_directory, session, redirect, url_for
 
+from backend.auth_config import get_admin_credentials, get_session_secret
 from backend.assembly_engine import evaluate_power_boot, validate_component_drop
 from backend.hardware_catalog import HARDWARE_CATALOG, MOTHERBOARD_INFO
 from backend.quiz_bank import get_public_questions, grade_quiz_submission
@@ -34,6 +37,65 @@ app = Flask(
     static_url_path="/static",
 )
 app.config["JSON_AS_ASCII"] = False
+app.secret_key = get_session_secret()
+app.config.update(
+    SESSION_COOKIE_NAME="sim_hw_admin_session",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=bool(os.environ.get("VERCEL")),
+    PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
+)
+
+
+@app.before_request
+def require_admin_login():
+    """Seluruh aplikasi dan API hanya dapat diakses setelah admin login."""
+    public_paths = {"/login", "/api/login", "/api/logout", "/api/health"}
+    if request.path in public_paths or request.path.startswith("/static/"):
+        return None
+    if request.method == "OPTIONS":
+        return None
+    if not session.get("is_admin"):
+        if request.path.startswith("/api/"):
+            return jsonify({"success": False, "message": "Sesi login berakhir. Silakan login kembali."}), 401
+        return redirect(url_for("login_page"))
+    return None
+
+
+@app.route("/login", methods=["GET"])
+def login_page():
+    if session.get("is_admin"):
+        return redirect(url_for("home"))
+    return render_template("login.html")
+
+
+@app.route("/api/login", methods=["POST", "OPTIONS"])
+def login_submit():
+    if request.method == "OPTIONS":
+        return ("", 204)
+    payload = request.get_json(silent=True) or {}
+    supplied_user = str(payload.get("username", ""))
+    supplied_password = str(payload.get("password", ""))
+    expected_user, expected_password = get_admin_credentials()
+    if not expected_user or not expected_password:
+        return jsonify({"success": False, "message": "Akun admin belum dikonfigurasi. Isi SIM_ADMIN_USER dan SIM_ADMIN_PASSWORD."}), 503
+    valid_user = hmac.compare_digest(supplied_user.encode("utf-8"), str(expected_user).encode("utf-8"))
+    valid_password = hmac.compare_digest(supplied_password.encode("utf-8"), str(expected_password).encode("utf-8"))
+    if not (valid_user and valid_password):
+        return jsonify({"success": False, "message": "Username atau password tidak sesuai."}), 401
+    session.clear()
+    session.permanent = True
+    session["is_admin"] = True
+    session["admin_user"] = str(expected_user)
+    return jsonify({"success": True, "message": "Login berhasil.", "redirect": "/"})
+
+
+@app.route("/api/logout", methods=["POST", "OPTIONS"])
+def logout_submit():
+    if request.method == "OPTIONS":
+        return ("", 204)
+    session.clear()
+    return jsonify({"success": True, "redirect": "/login"})
 
 
 @app.after_request
@@ -42,12 +104,20 @@ def add_cors_and_security_headers(response):
     response.headers["Access-Control-Allow-Origin"] = "*"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
     response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+    if not request.path.startswith("/static/"):
+        response.headers["Cache-Control"] = "no-store"
+    response.headers["X-Content-Type-Options"] = "nosniff"
     return response
 
 
 @app.route("/", methods=["GET"])
 def home():
     return render_template("index.html")
+
+
+@app.route("/admin", methods=["GET"])
+def admin_home():
+    return redirect(url_for("home"))
 
 
 @app.route("/export_models.html", methods=["GET"])

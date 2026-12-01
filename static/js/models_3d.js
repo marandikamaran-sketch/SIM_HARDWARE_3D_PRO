@@ -51,7 +51,7 @@ window.HardwareModels3D = (function () {
         const mat = {
             black: new THREE.MeshStandardMaterial({ color: 0x101820, roughness: 0.32, metalness: 0.30 }),
             blackSoft: new THREE.MeshStandardMaterial({ color: 0x202a32, roughness: 0.38, metalness: 0.22 }),
-            pcb: new THREE.MeshStandardMaterial({ color: 0x092b20, roughness: 0.48, metalness: 0.16 }),
+            pcb: new THREE.MeshStandardMaterial({ color: 0x0a1f44, roughness: 0.48, metalness: 0.16 }),
             alloy: new THREE.MeshStandardMaterial({ color: 0x9aa6b2, roughness: 0.24, metalness: 0.86 }),
             darkAlloy: new THREE.MeshStandardMaterial({ color: 0x344252, roughness: 0.28, metalness: 0.82 }),
             nickel: new THREE.MeshStandardMaterial({ color: 0xd8e0e8, roughness: 0.20, metalness: 0.92 }),

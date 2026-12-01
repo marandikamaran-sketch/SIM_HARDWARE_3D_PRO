@@ -157,3 +157,26 @@ Three.js dan OrbitControls dimuat dari CDN dengan alamat cadangan, sehingga kone
 - Path aset statis sekarang relatif terhadap alamat halaman sehingga dapat bekerja di root domain maupun GitHub Pages yang memakai subfolder repositori.
 - Jika CDN Three.js tidak dapat diakses, panel simulasi menampilkan pesan yang menjelaskan apakah masalahnya berasal dari CDN atau path file `static`.
 - Tinggi viewport memiliki fallback inline agar tidak menyusut menjadi tinggi bawaan canvas 150 piksel ketika CSS gagal dimuat.
+
+---
+
+## Login Admin
+
+Aplikasi kini menampilkan halaman login sebelum membuka simulator. Akun lokal awal:
+
+- Username: `smpitsahabatalam`
+- Password: `guruhebat`
+
+Kredensial lokal disimpan dalam `admin_credentials.json`. File tersebut sudah dimasukkan ke `.gitignore` agar tidak ikut terkirim ke repository Git publik.
+
+### Pengaturan hosting Vercel
+
+Sebelum deployment, buka **Project Settings → Environment Variables** dan tambahkan:
+
+- `SIM_ADMIN_USER` — username admin yang dipilih.
+- `SIM_ADMIN_PASSWORD` — password admin yang kuat dan unik.
+- `SIM_SESSION_SECRET` — nilai acak panjang untuk penandatanganan sesi.
+
+Gunakan kredensial lokal di atas hanya untuk uji coba lokal. Jangan gunakan password sederhana tersebut pada situs yang dapat diakses publik. Jika `admin_credentials.json` tidak tersedia di hosting, ketiga environment variable tersebut perlu dikonfigurasi. Setelah mengubah environment variable, lakukan redeploy.
+
+Login aktif selama maksimal 8 jam atau sampai admin memilih tombol **Keluar**. Halaman utama dan endpoint API aplikasi memerlukan sesi admin.
